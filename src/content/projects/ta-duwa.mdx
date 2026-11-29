@@ -7,18 +7,18 @@ stack: ["Java 17", "Android SDK", "Shizuku AIDL", "MediaProjection", "Gradle"]
 featured: true
 thumbnail: "/art/projects/taduwa-icon.webp"
 order: 5
-summary: "An Android gaming companion for checking device readiness, launching installed games, and recording screen and audio. Mobile Legends is the focus of the current testing preview."
-downloadUrl: "https://github.com/samananias/ta-duwa/releases/download/v0.6.0/TaDuwa-v0.6.0-preview.apk"
-releaseUrl: "https://github.com/samananias/ta-duwa/releases/tag/v0.6.0"
+summary: "An Android gaming companion for checking device readiness, launching installed games, and recording screen and audio."
+downloadUrl: "https://github.com/samananias/ta-duwa/releases/download/v1.0.0/TaDuwa-v1.0.0.apk"
+releaseUrl: "https://github.com/samananias/ta-duwa/releases/tag/v1.0.0"
 sourceUrl: "https://github.com/samananias/ta-duwa"
-downloadHelper: "Android APK (v0.6.0 Boost Safety Testing Preview) · Download hosted on GitHub"
+downloadHelper: "Android APK (v1.0.0 Stable) · Download hosted on GitHub"
 ---
 
 ## Executive Summary
 
 **TaDuwa** (`ph.taduwa.app` — *"Duwa ta. Play smart."*) is a lightweight native Android game booster, companion, and gameplay recorder written in **Java 17** using **Android Framework XML Views** (`minSdk 29` / Android 10+, `compileSdk 36`, `targetSdk 36`).
 
-Play Hub can launch supported installed apps and save a preset for each game. **Mobile Legends: Bang Bang** (`com.mobile.legends`) is the focus of the v0.6.0 practice-match checklist; broader compatibility has not been verified.
+Play Hub can launch supported installed apps and save a preset for each game. **Mobile Legends: Bang Bang** (`com.mobile.legends`) is the focus of practice-match testing; broader compatibility has not been verified.
 
 ### What TaDuwa Is (and Is Not)
 
@@ -29,18 +29,18 @@ To avoid any misleading "game booster" claims, TaDuwa enforces strict architectu
 - **Honest Network Diagnostics**: The `Run TCP Check` (`1.1.1.1:443`, 3 attempts) and 12-probe stability/jitter test measure *local connection latency and jitter* — explicitly **not** in-game server ping.
 - **Realistic Network Boost Scope**: Network stability controls reduce *local device interference* (background Wi-Fi/BLE scanning, competing background app traffic via Data Saver while keeping the target game whitelisted, and holding `WifiManager.WIFI_MODE_FULL_LOW_LATENCY` during active recording). They cannot override weak Wi-Fi signal, `2.4 GHz` router congestion, or ISP routing.
 
-> **Project Status — In Progress (`v0.6.0` Testing Prerelease)**: The download is the native Android app, not a game. Physical-device verification is pending; try a Mobile Legends practice match before relying on it. Optional Boost can change device-wide settings and does not guarantee lower ping or higher FPS. *(The interactive **TaDuwa Companion** demo above is a separate browser simulation with sample metrics. It does not run Shizuku or change device settings.)*
+> **Project Status — `v1.0.0` Stable Release**: The download is the native Android app, not a game. Try optional Boost in a Mobile Legends practice match before relying on it. It can change device-wide settings and does not guarantee lower ping or higher FPS. *(The interactive **TaDuwa Companion** demo above is a separate browser simulation with sample metrics. It does not run Shizuku or change device settings.)*
 
 ---
 
-## Release & Download (`v0.6.0 — Boost Safety Testing Preview`)
+## Release & Download (`v1.0.0`)
 
-Published as an experimental prerelease from the public [samananias/ta-duwa](https://github.com/samananias/ta-duwa) repository:
+TaDuwa's first stable release is published from the public [samananias/ta-duwa](https://github.com/samananias/ta-duwa) repository:
 
 - **Requirements**: Android 10 or newer (`minSdk 29`). Enable installation from your chosen source when prompted.
-- **Verify Your Download**: The [v0.6.0 release page](https://github.com/samananias/ta-duwa/releases/tag/v0.6.0) provides `TaDuwa-v0.6.0-preview.apk` and its SHA-256 checksum file.
-- **Testing Build Signature**: This is an R8-minified Android release build signed with a debug certificate. Android will not install it as an update over a build signed with a different certificate.
-- **What's New**: Play Hub saves per-game presets. Optional Boost adds Keep Alive Apps, live verification, and quick restore from the Pop Icon or Boost notification.
+- **Verify Your Download**: The [v1.0.0 release page](https://github.com/samananias/ta-duwa/releases/tag/v1.0.0) provides `TaDuwa-v1.0.0.apk` and its SHA-256 checksum file.
+- **Upgrade Compatibility**: The stable APK uses the same signing certificate as the previous `v0.6.1` preview, so it can update that build in place.
+- **What's New**: Play Hub shows the selected game's icon and preset summary. The launcher detection experiment was removed, so opening a game from Android Home does not start Boost. Play Hub starts Boost only when auto-apply is enabled and the game's profile is not **Off**. Incomplete restores remain available to retry.
 
 ---
 
@@ -117,5 +117,4 @@ Powered by [Shizuku](https://shizuku.rikka.app/) via Android Wireless Debugging 
 
 ## Verification & AI-Assisted Authorship
 
-- **v0.6.0 Release Verification**: Gradle debug and release assembly passed, and the APK signature was verified. Unit and device tests were not run for this release pass.
 - **AI-Assisted Sole Engineering**: Developed using AI coding tools while personally defining the product roadmap (starting with MLBB and expanding to all apps), non-root Shizuku AIDL boundaries, honest network diagnostic disclaimers, and test verification workflows.
