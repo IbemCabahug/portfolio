@@ -7,17 +7,20 @@ import SiteFooter from '../components/SiteFooter.astro';
 
 const profileEntry = await getEntry('profile', 'main');
 const profile = profileEntry?.data;
+const intro = profile?.tagline || 'I build web apps, cross-platform mobile apps, and native Android tools.';
 
 const allProjects = await getCollection('projects');
 const featuredProjects = allProjects.sort((a, b) => a.data.order - b.data.order);
+const spotlight = featuredProjects.find((project) => project.data.slug === 'arcanetyper');
+const otherProjects = featuredProjects.filter((project) => project !== spotlight);
 
 const allTales = await getCollection('tales');
 const featuredTales = allTales.sort((a, b) => a.data.order - b.data.order);
 ---
 
 <BaseLayout
-  title={`${profile?.name || 'Nhovem Cabahug'} — ${profile?.title || 'AI-Assisted Developer'}`}
-  description={profile?.tagline || "I am an AI-assisted developer building web applications, cross-platform mobile apps, and native Android tools. I use AI coding tools to move quickly from idea to working software, while owning the product requirements, system architecture, security boundaries, and hands-on testing myself."}
+  title={`${profile?.name || 'Nhovem Cabahug'} | ${profile?.title || 'AI-Assisted Developer'}`}
+  description={intro}
   hideDefaultNav={true}
 >
   <div class="min-h-screen bg-[var(--wood-deep)] text-[var(--parchment)]">
@@ -36,10 +39,10 @@ const featuredTales = allTales.sort((a, b) => a.data.order - b.data.order);
           <header class="flex-1 max-w-2xl text-center lg:text-left">
             <div class="inline-flex items-center gap-2 px-3 py-1 mb-4 rounded border border-[var(--brass)] bg-[var(--wood-deep)]/90 text-xs font-semibold tracking-wider uppercase text-[var(--candle)]">
               <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" aria-hidden="true"></span>
-              Portfolio Entrance (Home) · Available for Hire · Cebu, PH & Remote
+              Cebu, Philippines · Open to local and remote work
             </div>
 
-            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-[var(--candle)] mb-4 drop-shadow-sm font-serif">
+            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-normal tracking-tight text-[var(--candle)] mb-4 font-serif">
               {profile?.name || 'Nhovem Cabahug'}
             </h1>
 
@@ -48,7 +51,7 @@ const featuredTales = allTales.sort((a, b) => a.data.order - b.data.order);
             </p>
 
             <p class="text-base sm:text-lg text-[var(--parchment)]/90 leading-relaxed mb-8 max-w-2xl">
-              {profile?.tagline || "I am an AI-assisted developer building web applications, cross-platform mobile apps, and native Android tools. I use AI coding tools to move quickly from idea to working software, while owning the product requirements, system architecture, security boundaries, and hands-on testing myself."}
+              {intro}
             </p>
 
             {/* Quick Action Links & Direct Contact */}
@@ -57,7 +60,6 @@ const featuredTales = allTales.sort((a, b) => a.data.order - b.data.order);
                 <a
                   href="/messenger/raven"
                   class="inline-flex items-center gap-2 min-h-[44px] px-4 py-2 bg-[var(--stone)] text-[var(--candle)] border border-[var(--brass)] rounded hover:bg-[var(--brass)] hover:text-[var(--wood-deep)] transition-colors focus-visible:outline-2 focus-visible:outline-[var(--candle)]"
-                  aria-label="Send a Raven — Dispatch missive via Messenger's Roost"
                 >
                   <ThematicIcon name="raven" class="w-4 h-4 text-[var(--candle)]" />
                   <span>Send a Raven</span>
@@ -90,9 +92,7 @@ const featuredTales = allTales.sort((a, b) => a.data.order - b.data.order);
                   <a
                     href="mailto:cabahugnhovem@gmail.com"
                     class="px-3 py-1.5 text-[var(--candle)] hover:text-white transition-colors flex items-center gap-1.5 focus-visible:outline-2 focus-visible:outline-[var(--candle)]"
-                    title="Direct mailto dispatch"
                   >
-                    <span class="text-[var(--ember)]">✉</span>
                     <span>cabahugnhovem@gmail.com</span>
                   </a>
                   <button
@@ -102,7 +102,7 @@ const featuredTales = allTales.sort((a, b) => a.data.order - b.data.order);
                     title="Copy email address to clipboard"
                     aria-label="Copy email address to clipboard"
                   >
-                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                       <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
                       <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
                     </svg>
@@ -119,227 +119,132 @@ const featuredTales = allTales.sort((a, b) => a.data.order - b.data.order);
       </div>
     </div>
 
-    {/* Dual-Track Experience Navigator */}
     <div class="max-w-5xl mx-auto px-4 sm:px-6 py-12">
-      <section aria-labelledby="paths-heading" class="mb-14">
-        <h2 id="paths-heading" class="text-xs uppercase tracking-widest text-[var(--candle)] font-bold mb-4">
-          Choose Your Path · Dual Experience Architecture
+      <section aria-labelledby="paths-heading" class="mb-16">
+        <h2 id="paths-heading" class="mb-4 font-mono text-xs font-medium uppercase tracking-widest text-[var(--candle)]">
+          Ways in
         </h2>
 
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {/* Path 1: Immersive Tavern */}
-          <div class="bg-[#24170d] border-2 border-[var(--brass)] rounded p-6 flex flex-col justify-between shadow-lg">
+        <div class="grid gap-6 md:grid-cols-[minmax(0,2fr)_minmax(0,1fr)] md:gap-8">
+          <a href="/tavern" class="group relative isolate flex min-h-64 items-end overflow-hidden rounded border border-[var(--brass)] bg-[#140c05] p-5 focus-visible:outline-[var(--candle)] sm:p-7">
+            <img
+              src="/art/tavern-room-1280.webp"
+              alt=""
+              width="1280"
+              height="715"
+              decoding="async"
+              class="absolute inset-0 -z-20 h-full w-full object-cover"
+            />
+            <span class="absolute inset-0 -z-10 bg-gradient-to-t from-[#140c05] via-[#140c05]/80 to-transparent" aria-hidden="true"></span>
             <div>
-              <div class="text-[var(--candle)] mb-3" aria-hidden="true">
-                <ThematicIcon name="tavern" class="w-8 h-8" />
-              </div>
-              <h3 class="text-xl font-bold text-[var(--candle)] mb-1 font-serif">
-                Ibem's Tavern
+              <h3 class="mb-1 font-serif text-3xl font-normal text-[var(--candle)] group-hover:underline">
+                Enter Ibem's Tavern <span aria-hidden="true">&rarr;</span>
               </h3>
-              <span class="text-xs uppercase tracking-wider text-[var(--brass)] font-semibold block mb-2">Interactive RPG Showcase</span>
-              <p class="text-sm text-[var(--parchment)]/90 leading-relaxed mb-4">
-                The interactive, visual tavern experience. Explore the notice board, examine the shield wall of skills, and consult the Tavern Regular.
+              <p class="max-w-sm text-sm leading-relaxed">
+                Talk to the Tavern Regular, browse the notice board, or see what’s on the shield wall.
               </p>
             </div>
-            <a
-              href="/tavern"
-              class="inline-flex items-center justify-center min-h-[44px] px-4 py-2 bg-[var(--brass)] text-[var(--wood-deep)] font-bold text-sm rounded hover:bg-[var(--candle)] transition-colors focus-visible:outline-2 focus-visible:outline-[var(--candle)]"
-            >
-              Enter Ibem's Tavern →
-            </a>
-          </div>
+          </a>
 
-          {/* Path 2: Simple Portfolio Mode */}
-          <div class="bg-[#24170d] border-2 border-[var(--brass)] rounded p-6 flex flex-col justify-between shadow-lg">
-            <div>
-              <div class="text-[var(--candle)] mb-3" aria-hidden="true">
-                <ThematicIcon name="ledger" class="w-8 h-8" />
-              </div>
-              <h3 class="text-xl font-bold text-[var(--candle)] mb-1 font-serif">
-                The Field Ledger
+          <ul class="divide-y divide-[var(--brass)]/40 border-y border-[var(--brass)]/40 self-center">
+            <li class="py-3">
+              <h3 class="font-serif text-xl font-normal text-[var(--candle)]">
+                <a href="/simple" class="inline-flex min-h-11 items-center gap-2 underline decoration-[var(--brass)] underline-offset-4 hover:decoration-current">
+                  The Field Ledger <span aria-hidden="true">&rarr;</span>
+                </a>
               </h3>
-              <span class="text-xs uppercase tracking-wider text-[var(--brass)] font-semibold block mb-2">Simple Portfolio · Zero-JS Mode</span>
-              <p class="text-sm text-[var(--parchment)]/90 leading-relaxed mb-4">
-                Fast-track recruiter view & technical proof of work. Zero runtime JavaScript, clean linear typography, architecture trade-offs, and verified project demos.
-              </p>
-            </div>
-            <a
-              href="/simple"
-              class="inline-flex items-center justify-center min-h-[44px] px-4 py-2 bg-transparent text-[var(--parchment)] border-2 border-[var(--brass)] font-bold text-sm rounded hover:bg-[var(--parchment)] hover:text-[var(--wood-deep)] transition-colors focus-visible:outline-2 focus-visible:outline-[var(--candle)]"
-            >
-              Open Field Ledger →
-            </a>
-          </div>
-
-          {/* Path 3: Quest Board */}
-          <div class="bg-[#24170d] border-2 border-[var(--brass)] rounded p-6 flex flex-col justify-between shadow-lg">
-            <div>
-              <div class="text-[var(--candle)] mb-3" aria-hidden="true">
-                <ThematicIcon name="scroll" class="w-8 h-8" />
-              </div>
-              <h3 class="text-xl font-bold text-[var(--candle)] mb-1 font-serif">
-                The Quest Board
+              <p class="text-sm leading-relaxed text-[var(--parchment)]/85">Projects, skills, and résumé on one page. No JavaScript required.</p>
+            </li>
+            <li class="py-3">
+              <h3 class="font-serif text-xl font-normal text-[var(--candle)]">
+                <a href="/quests" class="inline-flex min-h-11 items-center gap-2 underline decoration-[var(--brass)] underline-offset-4 hover:decoration-current">
+                  The Quest Board <span aria-hidden="true">&rarr;</span>
+                </a>
               </h3>
-              <span class="text-xs uppercase tracking-wider text-[var(--brass)] font-semibold block mb-2">Projects & Case Studies</span>
-              <p class="text-sm text-[var(--parchment)]/90 leading-relaxed mb-4">
-                Deep architectural case studies for Arcane Typer, BITS biometric tracking, Mimic encrypted vault, The Nest private mobile home, and TaDuwa Android companion.
-              </p>
-            </div>
-            <a
-              href="/quests"
-              class="inline-flex items-center justify-center min-h-[44px] px-4 py-2 bg-transparent text-[var(--parchment)] border-2 border-[var(--brass)] font-bold text-sm rounded hover:bg-[var(--parchment)] hover:text-[var(--wood-deep)] transition-colors focus-visible:outline-2 focus-visible:outline-[var(--candle)]"
-            >
-              View All Quests →
-            </a>
-          </div>
+              <p class="text-sm leading-relaxed text-[var(--parchment)]/85">Case studies, demos, and the decisions behind each project.</p>
+            </li>
+          </ul>
         </div>
       </section>
 
-      {/* Flagship Projects Section */}
-      <section aria-labelledby="featured-quests-heading" class="mb-14">
-        <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-6 pb-2 border-b border-[var(--brass)]/30 gap-2">
+      <section aria-labelledby="featured-quests-heading" class="mb-16">
+        <div class="flex flex-wrap items-baseline justify-between gap-x-4 border-b border-[var(--brass)]/40 pb-2">
           <div>
-            <h2 id="featured-quests-heading" class="text-2xl sm:text-3xl font-bold text-[var(--candle)] font-serif">
-              Flagship Quests & Systems
+            <h2 id="featured-quests-heading" class="font-serif text-3xl font-normal text-[var(--candle)] sm:text-4xl">
+              Selected work
             </h2>
-            <p class="text-sm text-[var(--parchment)]/80 mt-1">
-              Curated evidence of production contributions and independently architected web and mobile applications.
-            </p>
           </div>
-          <a
-            href="/quests"
-            class="text-sm font-semibold text-[var(--candle)] hover:underline inline-flex items-center min-h-[44px]"
-          >
-            Inspect Quest Board ({featuredProjects.length} Projects) →
+          <a href="/quests" class="inline-flex min-h-11 items-center gap-2 text-sm text-[var(--candle)] underline decoration-[var(--brass)] underline-offset-4 hover:decoration-current">
+            All case studies <span aria-hidden="true">&rarr;</span>
           </a>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {featuredProjects.map((project) => (
-            <article class="bg-[var(--parchment)] text-[var(--ink)] p-6 rounded border-2 border-[var(--brass)] shadow-xl flex flex-col justify-between">
+        {spotlight && (
+          <article class="my-6 grid items-center gap-5 rounded border border-[var(--brass)] bg-[var(--parchment)] p-4 text-[var(--ink)] sm:p-6 md:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] md:gap-7">
+            <img
+              src="/art/arcane-typer-splash.webp"
+              alt="Arcane Typer’s enchanted library menu, with survival, practice, and upgrade modes"
+              width="1004"
+              height="582"
+              loading="lazy"
+              decoding="async"
+              class="h-auto w-full rounded border border-[var(--ink)]/20"
+            />
+            <div>
+              <p class="font-mono text-xs text-[var(--ink)]/75">{spotlight.data.status} · {spotlight.data.role}</p>
+              <h3 class="mt-2 font-serif text-3xl font-normal leading-tight">{spotlight.data.title}</h3>
+              <p class="mt-2 max-w-prose text-sm leading-relaxed sm:text-base">{spotlight.data.summary}</p>
+              <a href={`/quests/${spotlight.data.slug}`} aria-label={`Read the ${spotlight.data.title} case study`} class="mt-2 inline-flex min-h-11 items-center gap-2 text-sm font-medium underline underline-offset-4 hover:text-[var(--ember)]">
+                Read the case study <span aria-hidden="true">&rarr;</span>
+              </a>
+            </div>
+          </article>
+        )}
+
+        <ul class="divide-y divide-[var(--brass)]/30 border-y border-[var(--brass)]/40">
+          {otherProjects.map(({ data: project }) => (
+            <li class="grid gap-x-6 py-3 sm:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] sm:items-baseline">
               <div>
-                <div class="flex justify-between items-start gap-2 mb-3">
-                  <span class={`text-xs uppercase font-bold tracking-wider px-2 py-0.5 rounded ${project.data.status === 'Shipped' ? 'bg-[var(--wood-deep)] text-[var(--candle)]' : 'bg-[var(--stone)] text-[var(--parchment)]'}`}>
-                    {project.data.status}
-                  </span>
-                  <span class="text-xs font-semibold text-[var(--ink)]/80 italic">
-                    {project.data.role}
-                  </span>
-                </div>
-
-                <div class="w-20 h-20 mx-auto my-3 rounded-xl border-2 border-[var(--brass)] bg-[#1e1208] shadow-md p-1.5 flex items-center justify-center overflow-hidden">
-                  {project.data.thumbnail ? (
-                    <img
-                      src={project.data.thumbnail}
-                      alt={`${project.data.title} emblem`}
-                      class="w-full h-full object-contain rounded-lg"
-                      width="80"
-                      height="80"
-                      loading="lazy"
-                      decoding="async"
-                    />
-                  ) : (
-                    <ThematicIcon name="swords" class="w-10 h-10 text-[var(--candle)]" />
-                  )}
-                </div>
-
-                <h3 class="text-lg font-bold mb-2 text-[var(--ink)] text-center leading-snug font-serif">
-                  <a
-                    href={`/quests/${project.data.slug}`}
-                    class="underline hover:text-[var(--ember)] focus-visible:outline-2 focus-visible:outline-[var(--brass)] focus-visible:outline-offset-2"
-                  >
-                    {project.data.title}
+                <h3 class="font-serif text-xl font-normal text-[var(--candle)]">
+                  <a href={`/quests/${project.slug}`} class="inline-flex min-h-11 items-center gap-2 underline decoration-[var(--brass)] underline-offset-4 hover:decoration-current">
+                    {project.title} <span aria-hidden="true">&rarr;</span>
                   </a>
                 </h3>
-
-                <p class="text-sm text-[var(--ink)]/90 mb-4 leading-relaxed line-clamp-3">
-                  {project.data.summary}
-                </p>
+                <p class="font-mono text-xs text-[var(--candle)]/80">{project.status} · {project.role}</p>
               </div>
-
-              <div>
-                <div class="mb-4 pt-3 border-t border-[var(--brass)]/30">
-                  <ul class="flex flex-wrap gap-1" aria-label="Key technologies">
-                    {project.data.stack.slice(0, 4).map((tech: string) => (
-                      <li class="text-xs px-2 py-0.5 border border-[var(--brass)] bg-[var(--parchment)] font-medium rounded-sm">
-                        {tech}
-                      </li>
-                    ))}
-                    {project.data.stack.length > 4 && (
-                      <li class="text-xs px-1.5 py-0.5 text-[var(--ink)]/70 font-semibold">
-                        +{project.data.stack.length - 4}
-                      </li>
-                    )}
-                  </ul>
-                </div>
-
-                <div class="flex flex-col gap-2">
-                  <a
-                    href={`/quests/${project.data.slug}`}
-                    class="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-3 bg-[var(--wood-deep)] text-[var(--candle)] font-bold text-xs rounded hover:bg-black transition-colors focus-visible:outline-2 focus-visible:outline-[var(--brass)] focus-visible:outline-offset-2"
-                  >
-                    <span>Inspect Case Study</span>
-                    <ThematicIcon name="external" class="w-3 h-3 text-[var(--candle)]" />
-                  </a>
-                </div>
-              </div>
-            </article>
+              <p class="mt-2 max-w-prose text-sm leading-relaxed text-[var(--parchment)]/90 sm:mt-0">{project.summary}</p>
+            </li>
           ))}
-        </div>
+        </ul>
       </section>
 
-      {/* Field Dispatches & Architecture Articles Section */}
-      <section aria-labelledby="featured-tales-heading" class="mb-14">
-        <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-6 pb-2 border-b border-[var(--brass)]/30 gap-2">
-          <div>
-            <h2 id="featured-tales-heading" class="text-2xl sm:text-3xl font-bold text-[var(--candle)] font-serif">
-              Field Dispatches & Architecture
-            </h2>
-            <p class="text-sm text-[var(--parchment)]/80 mt-1">
-              Technical chronicles detailing production edge cases, systems design, and accessibility architecture.
-            </p>
-          </div>
-          <a
-            href="/tales"
-            class="text-sm font-semibold text-[var(--candle)] hover:underline inline-flex items-center min-h-[44px]"
-          >
-            Read All Dispatches ({featuredTales.length}) →
+      <section aria-labelledby="featured-tales-heading">
+        <div class="flex flex-wrap items-baseline justify-between gap-x-4 pb-2">
+          <h2 id="featured-tales-heading" class="font-serif text-3xl font-normal text-[var(--candle)] sm:text-4xl">
+            Field Dispatches
+          </h2>
+          <a href="/tales" class="inline-flex min-h-11 items-center gap-2 text-sm text-[var(--candle)] underline decoration-[var(--brass)] underline-offset-4 hover:decoration-current">
+            All dispatches <span aria-hidden="true">&rarr;</span>
           </a>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <ul class="divide-y divide-[var(--brass)]/30 border-y border-[var(--brass)]/40">
           {featuredTales.map((tale) => (
-            <article class="bg-[#24170d] text-[var(--parchment)] p-6 rounded border-2 border-[var(--brass)] shadow-xl flex flex-col justify-between hover:border-[var(--candle)] transition-colors">
+            <li class="grid gap-x-6 py-3 sm:grid-cols-[8rem_minmax(0,1fr)] sm:items-baseline">
+              <p class="font-mono text-xs text-[var(--candle)]/80">
+                <time datetime={tale.data.publishDate}>{tale.data.publishDate}</time> <span class="sm:block">{tale.data.readTime}</span>
+              </p>
               <div>
-                <div class="flex justify-between items-center gap-2 mb-3 text-xs font-mono text-[var(--brass)]">
-                  <span>{tale.data.publishDate}</span>
-                  <span class="px-2 py-0.5 rounded bg-[#150c05] text-[var(--candle)] font-bold">
-                    {tale.data.readTime}
-                  </span>
-                </div>
-                <h3 class="text-lg font-bold text-[var(--candle)] mb-2 font-serif leading-snug">
-                  <a href={`/tales/${tale.id}`} class="hover:underline">
+                <h3 class="font-serif text-xl font-normal leading-snug text-[var(--candle)]">
+                  <a href={`/tales/${tale.id}`} class="inline-flex min-h-11 items-center py-1 underline decoration-[var(--brass)] underline-offset-4 hover:decoration-current">
                     {tale.data.title}
                   </a>
                 </h3>
-                <p class="text-xs text-[var(--parchment)]/85 mb-4 leading-relaxed line-clamp-3">
-                  {tale.data.description}
-                </p>
+                <p class="max-w-prose text-sm leading-relaxed text-[var(--parchment)]/85">{tale.data.description}</p>
               </div>
-              <div class="pt-3 border-t border-[var(--brass)]/30 flex items-center justify-between">
-                <span class="text-[11px] font-mono text-[var(--candle)]/80">
-                  {tale.data.tags[0]} · {tale.data.tags[1]}
-                </span>
-                <a
-                  href={`/tales/${tale.id}`}
-                  class="text-xs font-bold text-[var(--candle)] hover:underline inline-flex items-center min-h-[44px]"
-                >
-                  Read &rarr;
-                </a>
-              </div>
-            </article>
+            </li>
           ))}
-        </div>
+        </ul>
       </section>
 
     </div>

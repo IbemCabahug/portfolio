@@ -10,7 +10,7 @@ interface Props {
 }
 
 const { liveUrl, title, thumbnail = '/art/projects/bits-icon.webp', instanceId = 'bits' } = Astro.props;
-const projectName = title.split('—')[0].trim() || 'BITS';
+const projectName = title.trim() || 'BITS';
 const dashboardUrl = demoUrl(liveUrl, import.meta.env.DEV);
 const terminalUrl = demoUrl(import.meta.env.PUBLIC_ZK_SIMULATOR_URL, import.meta.env.DEV);
 

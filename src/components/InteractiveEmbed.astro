@@ -26,7 +26,7 @@ const {
   launchLabel = 'Launch demo',
 } = Astro.props;
 
-const projectName = slug === 'arcanetyper' ? 'ArcaneTyper' : title.split('—')[0].trim() || 'Live Project';
+const projectName = slug === 'arcanetyper' ? 'ArcaneTyper' : title.trim() || 'Live Project';
 const validatedUrl = demoUrl(liveUrl, import.meta.env.DEV);
 
 const views: QuestDemoViewConfig[] = [
