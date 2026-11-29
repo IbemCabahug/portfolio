@@ -364,7 +364,6 @@ const sceneObjects = [
   <NpcDialogue
     npcId="innkeeper"
     title="The Innkeeper"
-    showCloseIcon={true}
     portraitSrc="/art/innkeeper-portrait-519.webp"
     portraitWidth={519}
     portraitHeight={1365}
@@ -388,7 +387,6 @@ const sceneObjects = [
   <NpcDialogue
     npcId="regular"
     title="The Tavern Regular"
-    showCloseIcon={true}
     portraitSrc="/art/tavern-regular-bust-1024.webp"
     portraitWidth={1024}
     portraitHeight={1205}
@@ -409,7 +407,6 @@ const sceneObjects = [
   <NpcDialogue
     npcId="archivist"
     title="The Hooded Archivist"
-    showCloseIcon={true}
     portraitSrc="/art/archivist-neutral-520.webp"
     portraitWidth={520}
     portraitHeight={1263}
@@ -963,32 +960,6 @@ const sceneObjects = [
       from { opacity: 0; }
       to { opacity: 1; }
     }
-  }
-
-  /* Header Close Icon Button */
-  .panel-close-icon-btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 40px;
-    height: 40px;
-    min-width: 40px;
-    min-height: 40px;
-    padding: 0;
-    border-radius: 6px;
-    background: rgba(0, 0, 0, 0.45);
-    border: 1px solid var(--brass, #8b6b4a);
-    color: var(--candle, #fdf6e3);
-    font-size: 1.125rem;
-    font-weight: bold;
-    cursor: pointer;
-    transition: all 0.15s ease;
-    flex-shrink: 0;
-  }
-  .panel-close-icon-btn:is(:hover, :focus-visible) {
-    background: var(--brass, #8b6b4a);
-    color: #1a1005;
-    outline: 2px solid var(--candle, #fdf6e3);
   }
 
   /* Positions */

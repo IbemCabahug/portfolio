@@ -617,32 +617,6 @@ const turnstileSiteKey = import.meta.env.DEV
     animation: modalPop 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
   }
 
-  .panel-close-icon-btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 38px;
-    height: 38px;
-    min-width: 38px;
-    min-height: 38px;
-    padding: 0;
-    border-radius: 6px;
-    background: rgba(0, 0, 0, 0.45);
-    border: 1px solid var(--brass, #8b6b4a);
-    color: var(--candle, #fdf6e3);
-    font-size: 1.125rem;
-    font-weight: bold;
-    cursor: pointer;
-    transition: all 0.15s ease;
-    flex-shrink: 0;
-  }
-  .panel-close-icon-btn:is(:hover, :focus-visible) {
-    background: var(--brass, #8b6b4a);
-    color: #1a1005;
-    outline: 2px solid var(--candle, #fdf6e3);
-  }
-
-  
   /* Short landscape screens (<= 500px height in landscape) */
   .tavern-panel[hidden] {
     display: none !important;
@@ -1434,6 +1408,7 @@ const turnstileSiteKey = import.meta.env.DEV
       }
 
       if (dialog.id === 'dialog-raven') {
+        dialog.querySelectorAll('.raven-scroll-body').forEach((body) => { body.scrollTop = 0; });
         const mobileName = (document.getElementById('mobile-sender-name') as HTMLInputElement | null)?.value;
         const mobileBody = (document.getElementById('mobile-missive-body') as HTMLTextAreaElement | null)?.value;
         if (mobileName || mobileBody) {
@@ -2445,7 +2420,9 @@ const turnstileSiteKey = import.meta.env.DEV
 
         // Synchronous submission lock before first await (UX-02)
         isSubmitting = true;
-        const submitBtn = form.querySelector('button[type="submit"]') as HTMLButtonElement | null;
+        const submitBtn = Array.from(form.elements).find(
+          (control): control is HTMLButtonElement => control instanceof HTMLButtonElement && control.type === 'submit'
+        );
         const originalBtnText = submitBtn ? submitBtn.textContent : 'Send Message';
         if (submitBtn) {
           submitBtn.disabled = true;
@@ -2575,6 +2552,8 @@ const turnstileSiteKey = import.meta.env.DEV
               recordMilestone('feat_raven_missive');
               composerView.classList.add('hidden');
               receiptView.classList.remove('hidden');
+              const receiptBodyScroll = receiptView.querySelector('.raven-scroll-body');
+              if (receiptBodyScroll) receiptBodyScroll.scrollTop = 0;
 
               const receiptMailtoLink = document.getElementById('receipt-mailto-link') as HTMLAnchorElement | null;
               if (receiptMailtoLink && result.fallbackMailto) {
@@ -2632,6 +2611,8 @@ const turnstileSiteKey = import.meta.env.DEV
                   clearMissiveDraft();
                   receiptView.classList.add('hidden');
                   composerView.classList.remove('hidden');
+                  const composerBodyScroll = composerView.querySelector('.raven-scroll-body');
+                  if (composerBodyScroll) composerBodyScroll.scrollTop = 0;
                   form.reset();
                   (document.getElementById('mobile-raven-form') as HTMLFormElement | null)?.reset();
                   delete form.dataset.dirty;

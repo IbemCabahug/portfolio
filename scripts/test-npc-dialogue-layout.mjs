@@ -149,7 +149,7 @@ async function runTests() {
           const stack = dialog.querySelector('.dialogue-stack');
           const band = dialog.querySelector('.dialogue-band');
           const tray = dialog.querySelector('.dialogue-replies-tray');
-          const closeIconBtn = dialog.querySelector('.panel-close-icon-btn');
+          const closeBtn = dialog.querySelector('.panel-actions .close-panel-btn');
           const firstReply = dialog.querySelector('.reply-btn:not(.farewell-btn)');
           const allReplies = Array.from(dialog.querySelectorAll('.reply-btn'));
           const lastReply = allReplies[allReplies.length - 1];
@@ -159,7 +159,7 @@ async function runTests() {
           const sRect = stack ? stack.getBoundingClientRect() : null;
           const bRect = band ? band.getBoundingClientRect() : null;
           const tRect = tray ? tray.getBoundingClientRect() : null;
-          const cRect = closeIconBtn ? closeIconBtn.getBoundingClientRect() : null;
+          const cRect = closeBtn ? closeBtn.getBoundingClientRect() : null;
           const firstRRect = firstReply ? firstReply.getBoundingClientRect() : null;
 
           // Hit test close button
@@ -168,7 +168,7 @@ async function runTests() {
             const cx = cRect.left + cRect.width / 2;
             const cy = cRect.top + cRect.height / 2;
             const hit = document.elementFromPoint(cx, cy);
-            closeHit = closeIconBtn ? closeIconBtn.contains(hit) : false;
+            closeHit = closeBtn.contains(hit);
           }
 
           // Hit test first reply button
@@ -201,6 +201,8 @@ async function runTests() {
             bandRect: bRect ? { width: bRect.width, height: bRect.height, top: bRect.top, bottom: bRect.bottom, textLen: prose ? prose.textContent.trim().length : 0 } : null,
             trayRect: tRect ? { width: tRect.width, height: tRect.height, top: tRect.top, bottom: tRect.bottom } : null,
             closeBtn: cRect ? { width: cRect.width, height: cRect.height, top: cRect.top, bottom: cRect.bottom, left: cRect.left, right: cRect.right, hit: closeHit } : null,
+            closeCount: dialog.querySelectorAll('.close-panel-btn').length,
+            headerButtons: dialog.querySelectorAll('.panel-header button').length,
             firstReply: firstRRect ? { width: firstRRect.width, height: firstRRect.height, top: firstRRect.top, bottom: firstRRect.bottom, hit: firstReplyHit } : null,
             lastReplyReachable,
             verticalGap,
@@ -236,11 +238,13 @@ async function runTests() {
         totalAssertions += 2;
 
         // Close button assertions
-        assert.ok(geo.closeBtn, `[${vp.name}] ${npc} header close button must exist`);
+        assert.equal(geo.closeCount, 1, `[${vp.name}] ${npc} must have exactly one Close button`);
+        assert.equal(geo.headerButtons, 0, `[${vp.name}] ${npc} must not have a header button`);
+        assert.ok(geo.closeBtn, `[${vp.name}] ${npc} footer close button must exist`);
         assert.ok(geo.closeBtn.width >= 44, `[${vp.name}] ${npc} close button width >= 44 (was ${geo.closeBtn.width})`);
         assert.ok(geo.closeBtn.height >= 44, `[${vp.name}] ${npc} close button height >= 44 (was ${geo.closeBtn.height})`);
         assert.ok(geo.closeBtn.hit, `[${vp.name}] ${npc} close button hit-test must succeed`);
-        totalAssertions += 4;
+        totalAssertions += 6;
 
         // Reply interaction assertions
         assert.ok(geo.repliesCount > 0, `[${vp.name}] ${npc} must have replies`);
@@ -268,13 +272,14 @@ async function runTests() {
         await page.keyboard.press('Escape');
         await page.evaluate(() => new Promise((resolve) => setTimeout(resolve, 150)));
 
-        const isClosed = await page.evaluate((npcId) => {
+        const stateAfterEscape = await page.evaluate((npcId) => {
           const dialog = document.getElementById(`dialog-${npcId}`);
-          return !dialog || dialog.hidden || getComputedStyle(dialog).display === 'none';
+          return { closed: dialog.hidden, focusId: document.activeElement.id };
         }, npc);
 
-        assert.ok(isClosed, `[${vp.name}] ${npc} modal must be closed after pressing Escape`);
-        totalAssertions++;
+        assert.ok(stateAfterEscape.closed, `[${vp.name}] ${npc} modal must be closed after pressing Escape`);
+        assert.equal(stateAfterEscape.focusId, `${vp.width <= 600 ? 'narrow' : 'trigger'}-${npc}`);
+        totalAssertions += 2;
       }
 
       console.log(`  ✓ ${vp.name}: all 3 NPCs passed layout, hit-test, interaction, and Escape`);
@@ -386,7 +391,7 @@ async function runTests() {
         const d = document.getElementById('dialog-archivist');
         const b = d?.querySelector('.dialogue-band')?.getBoundingClientRect();
         const t = d?.querySelector('.dialogue-replies-tray')?.getBoundingClientRect();
-        const c = d?.querySelector('.panel-close-icon-btn')?.getBoundingClientRect();
+        const c = d?.querySelector('.panel-actions .close-panel-btn')?.getBoundingClientRect();
         return {
           open: !d?.hidden,
           bBottom: b?.bottom,
@@ -405,7 +410,7 @@ async function runTests() {
         const d = document.getElementById('dialog-archivist');
         const b = d?.querySelector('.dialogue-band')?.getBoundingClientRect();
         const t = d?.querySelector('.dialogue-replies-tray')?.getBoundingClientRect();
-        const c = d?.querySelector('.panel-close-icon-btn')?.getBoundingClientRect();
+        const c = d?.querySelector('.panel-actions .close-panel-btn')?.getBoundingClientRect();
         return {
           open: !d?.hidden,
           bBottom: b?.bottom,
@@ -427,7 +432,7 @@ async function runTests() {
         const d = document.getElementById('dialog-archivist');
         const b = d?.querySelector('.dialogue-band')?.getBoundingClientRect();
         const t = d?.querySelector('.dialogue-replies-tray')?.getBoundingClientRect();
-        const c = d?.querySelector('.panel-close-icon-btn')?.getBoundingClientRect();
+        const c = d?.querySelector('.panel-actions .close-panel-btn')?.getBoundingClientRect();
         return {
           open: !d?.hidden,
           bBottom: b?.bottom,

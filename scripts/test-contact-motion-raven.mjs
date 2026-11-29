@@ -233,8 +233,8 @@ try {
     await page.waitForSelector('#dialog-raven:not([hidden])', { timeout: 3000 });
 
     // Click close button
-    const closeBtn = await page.waitForSelector('#dialog-raven .panel-close-icon-btn', { timeout: 2000 });
-    assert.ok(closeBtn, 'Close button must exist in dialog header');
+    const closeBtn = await page.waitForSelector('#raven-composer-view .close-panel-btn', { timeout: 2000 });
+    assert.ok(closeBtn, 'Close button must exist in the composer footer');
     await closeBtn.click();
     await page.waitForFunction(() => {
       const wrapper = document.querySelector('.roost-page-wrapper');
@@ -268,7 +268,7 @@ try {
     await page.type('#desktop-missive-body', 'The fleet has arrived at the cove.');
 
     // 2. Close modal (navigates to /messenger via replace)
-    const closeBtn = await page.waitForSelector('#dialog-raven .panel-close-icon-btn');
+    const closeBtn = await page.waitForSelector('#raven-composer-view .close-panel-btn');
     await closeBtn.click();
     await page.waitForFunction(() => {
       const wrapper = document.querySelector('.roost-page-wrapper');
@@ -320,9 +320,30 @@ try {
     assert.ok(dialogBox.width <= 375, `Dialog width ${dialogBox.width} must fit within 375px`);
     assert.ok(dialogBox.height <= 812, `Dialog height ${dialogBox.height} must fit within 812px`);
 
-    // Verify top close button is visible and clickable
-    const closeBtn = await page.waitForSelector('#dialog-raven .panel-close-icon-btn', { timeout: 2000 });
-    assert.ok(closeBtn, 'Close button must be present in header');
+    // Verify the footer stays reachable before and after scrolling the form on a short screen.
+    await page.setViewport({ width: 375, height: 568 });
+    const closeBtn = await page.waitForSelector('#raven-composer-view .close-panel-btn', { visible: true, timeout: 2000 });
+    await page.waitForFunction(() => {
+      const close = document.querySelector('#raven-composer-view .close-panel-btn');
+      const rect = close?.getBoundingClientRect();
+      return rect && close.contains(document.elementFromPoint(rect.x + rect.width / 2, rect.y + rect.height / 2));
+    });
+    const footer = await page.$eval('#dialog-raven', (dialog) => {
+      const close = dialog.querySelector('#raven-composer-view .close-panel-btn');
+      const body = dialog.querySelector('#raven-composer-view .raven-scroll-body');
+      const send = dialog.querySelector('button[form="desktop-raven-form"]');
+      const before = close.getBoundingClientRect();
+      body.scrollTop = body.scrollHeight;
+      const after = close.getBoundingClientRect();
+      return {
+        visibleCloseCount: [...dialog.querySelectorAll('.close-panel-btn')].filter((button) => button.getClientRects().length).length,
+        headerButtons: dialog.querySelectorAll('.panel-header button').length,
+        scrolled: body.scrollTop > 0,
+        footerStayedVisible: before.y === after.y && after.bottom <= innerHeight && after.height >= 44,
+        submitAssociated: send.form?.id === 'desktop-raven-form',
+      };
+    });
+    assert.deepEqual(footer, { visibleCloseCount: 1, headerButtons: 0, scrolled: true, footerStayedVisible: true, submitAssociated: true });
     await closeBtn.click();
     await page.waitForFunction(() => window.location.pathname.replace(/\/$/, '') === '/messenger', { timeout: 5000 });
 

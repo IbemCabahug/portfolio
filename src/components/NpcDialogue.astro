@@ -31,7 +31,6 @@ interface Props {
   closeLabel?: string;
   closeHref?: string;
   mode?: 'modal' | 'page';
-  showCloseIcon?: boolean;
   stackId?: string;
   repliesId?: string;
   class?: string;
@@ -49,7 +48,6 @@ const {
   closeLabel = "Close Dialogue (Esc)",
   closeHref = "/tavern",
   mode = "modal",
-  showCloseIcon = false,
   stackId,
   repliesId,
   class: className = ""
@@ -57,7 +55,6 @@ const {
 
 const isModal = mode === 'modal';
 const TitleTag = isModal ? 'h2' : 'h1';
-const shouldShowCloseIcon = showCloseIcon || isModal;
 ---
 
 <div
@@ -98,26 +95,6 @@ const shouldShowCloseIcon = showCloseIcon || isModal;
               {title}
             </TitleTag>
           </div>
-          {shouldShowCloseIcon && (
-            isModal ? (
-              <button
-                type="button"
-                class="close-panel-btn panel-close-icon-btn"
-                aria-label={`Close ${title}`}
-                data-action="close"
-              >
-                ✕
-              </button>
-            ) : (
-              <a
-                href={closeHref}
-                class="close-panel-btn panel-close-icon-btn"
-                aria-label={`Back from ${title}`}
-              >
-                ✕
-              </a>
-            )
-          )}
         </div>
 
         <div class="panel-body">
@@ -436,31 +413,6 @@ const shouldShowCloseIcon = showCloseIcon || isModal;
     content: "\25C2" !important;
   }
 
-  .panel-close-icon-btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 44px;
-    height: 44px;
-    min-width: 44px;
-    min-height: 44px;
-    padding: 0;
-    font-size: 1.25rem;
-    font-weight: bold;
-    border-radius: 4px;
-    background: rgba(30, 18, 8, 0.85);
-    border: 1px solid var(--brass, #a87a27);
-    color: var(--candle, #ffe4a0);
-    cursor: pointer;
-    transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
-    flex-shrink: 0;
-  }
-  .panel-close-icon-btn:is(:hover, :focus-visible) {
-    background: #000;
-    border-color: var(--candle, #ffe4a0);
-    color: #fff;
-  }
-
   /* Themed Fantasy Scrollbars */
   .dialogue-replies,
   .dialogue-band .panel-body {
@@ -772,7 +724,7 @@ const shouldShowCloseIcon = showCloseIcon || isModal;
       flex-shrink: 0;
     }
     .dialogue-band .close-panel-btn {
-      min-height: 38px !important;
+      min-height: 44px !important;
       padding: 6px 12px !important;
       font-size: 0.85rem !important;
     }
@@ -880,7 +832,7 @@ const shouldShowCloseIcon = showCloseIcon || isModal;
       flex-shrink: 0;
     }
     .dialogue-band .close-panel-btn {
-      min-height: 38px !important;
+      min-height: 44px !important;
       padding: 5px 12px !important;
       font-size: 0.8rem !important;
     }

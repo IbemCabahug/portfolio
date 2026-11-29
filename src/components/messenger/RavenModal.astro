@@ -14,7 +14,7 @@ const { mailAddress } = Astro.props;
   aria-labelledby="raven-dialog-title"
   hidden
 >
-  <div class="panel-header flex items-center justify-between gap-2">
+  <div class="panel-header flex items-center shrink-0">
     <div class="flex items-center gap-3 min-w-0">
       <span class="panel-badge-icon shrink-0" aria-hidden="true">
         <svg class="w-7 h-7 text-[var(--brass)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -28,18 +28,11 @@ const { mailAddress } = Astro.props;
         <h2 id="raven-dialog-title" class="text-xl sm:text-2xl font-bold text-[var(--candle)] truncate" tabindex="-1">Send a Message (Dispatch Raven)</h2>
       </div>
     </div>
-    <button
-      type="button"
-      class="panel-close-icon-btn close-panel-btn shrink-0"
-      aria-label="Close dialog"
-      title="Close (Esc)"
-    >
-      &times;
-    </button>
   </div>
 
   <!-- Composer View -->
-  <div id="raven-composer-view" class="panel-body space-y-3">
+  <div id="raven-composer-view" class="panel-body raven-view">
+    <div class="raven-scroll-body space-y-3">
     <p class="text-xs sm:text-sm text-[var(--parchment)]/90 leading-relaxed">
       Write your message below. Selecting a category pre-fills a subject template, or you can write your own.
     </p>
@@ -177,9 +170,13 @@ const { mailAddress } = Astro.props;
         <div id="desktop-turnstile-slot" class="cf-turnstile-wrapper flex justify-center items-center min-w-[300px] min-h-[65px]"></div>
       </div>
 
-      <div class="panel-actions pt-2 flex flex-wrap items-center justify-between gap-3">
+    </form>
+    </div>
+
+      <div class="panel-actions shrink-0">
         <button
           type="submit"
+          form="desktop-raven-form"
           class="inline-flex items-center justify-center min-h-[44px] px-6 py-2 bg-[var(--brass)] text-black font-bold text-sm rounded hover:bg-[var(--candle)] transition-colors shadow-md cursor-pointer"
         >
           Send Message (Dispatch Raven) &rarr;
@@ -191,11 +188,11 @@ const { mailAddress } = Astro.props;
           Close (Esc)
         </button>
       </div>
-    </form>
   </div>
 
   <!-- Dispatch Receipt / Confirmation View (Hidden by default) -->
-  <div id="raven-receipt-view" class="panel-body space-y-3 hidden" aria-live="polite">
+  <div id="raven-receipt-view" class="panel-body raven-view hidden" aria-live="polite">
+    <div class="raven-scroll-body space-y-3">
     <div class="p-4 rounded bg-emerald-950/40 border border-emerald-500/40 text-center space-y-1.5">
       <span class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-emerald-500/20 text-emerald-400 mx-auto" aria-hidden="true">
         <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -252,6 +249,10 @@ const { mailAddress } = Astro.props;
         </button>
       </div>
 
+    </div>
+    </div>
+
+    <div class="panel-actions shrink-0">
       <button
         type="button"
         class="close-panel-btn inline-flex items-center justify-center min-h-[44px] px-6 py-2 bg-[var(--brass)] text-black font-bold text-xs sm:text-sm rounded hover:bg-[var(--candle)] transition-colors cursor-pointer ml-auto"
@@ -261,3 +262,22 @@ const { mailAddress } = Astro.props;
     </div>
   </div>
 </div>
+
+<style>
+  #dialog-raven {
+    overflow: hidden;
+  }
+
+  .raven-view:not(.hidden) {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+  }
+
+  .raven-scroll-body {
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 4px;
+  }
+</style>

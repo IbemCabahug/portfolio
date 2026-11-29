@@ -53,7 +53,7 @@ async function openRavenComposer(page) {
 
 async function closeRavenComposer(page) {
   await page.evaluate(() => {
-    const btn = document.querySelector('#dialog-raven .panel-close-icon-btn');
+    const btn = document.querySelector('#dialog-raven .raven-view:not(.hidden) .close-panel-btn');
     if (btn) btn.click();
   });
   await page.waitForFunction(() => {
