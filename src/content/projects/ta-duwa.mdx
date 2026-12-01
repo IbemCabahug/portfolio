@@ -8,10 +8,10 @@ featured: true
 thumbnail: "/art/projects/taduwa-icon.webp"
 order: 5
 summary: "An Android gaming companion for checking device readiness, launching installed games, and recording screen and audio."
-downloadUrl: "https://github.com/samananias/ta-duwa/releases/download/v1.0.1/TaDuwa-v1.0.1.apk"
-releaseUrl: "https://github.com/samananias/ta-duwa/releases/tag/v1.0.1"
+downloadUrl: "https://github.com/samananias/ta-duwa/releases/latest/download/TaDuwa.apk"
+releaseUrl: "https://github.com/samananias/ta-duwa/releases/latest"
 sourceUrl: "https://github.com/samananias/ta-duwa"
-downloadHelper: "Android APK (v1.0.1 Stable) · Download hosted on GitHub"
+downloadHelper: "Latest stable Android APK · Download hosted on GitHub"
 ---
 
 ## Executive Summary
@@ -26,21 +26,19 @@ To avoid any misleading "game booster" claims, TaDuwa enforces strict architectu
 
 - **No Game Modification**: Launches games normally via standard Android intents. It never modifies, patches, hooks, or injects into game binaries or APKs.
 - **Shizuku Is Optional (No Root Needed)**: Play Hub, Device Check, Screen/Audio Recording, and the Floating Pop Icon work out of the box without Shizuku.
-- **Honest Network Diagnostics**: The `Run TCP Check` (`1.1.1.1:443`, 3 attempts) and 12-probe stability/jitter test measure *local connection latency and jitter* — explicitly **not** in-game server ping.
+- **Connection Status**: Device Check shows the active network type; it does not measure in-game server ping.
 - **Realistic Network Boost Scope**: Network stability controls reduce *local device interference* (background Wi-Fi/BLE scanning, competing background app traffic via Data Saver while keeping the target game whitelisted, and holding `WifiManager.WIFI_MODE_FULL_LOW_LATENCY` during active recording). They cannot override weak Wi-Fi signal, `2.4 GHz` router congestion, or ISP routing.
 
-> **Project Status — `v1.0.1` Stable Release**: The download is the native Android app, not a game. Try optional Boost in a Mobile Legends practice match before relying on it. It can change device-wide settings and does not guarantee lower ping or higher FPS. *(The interactive **TaDuwa Companion** demo above is a separate browser simulation with sample metrics. It does not run Shizuku or change device settings.)*
+> **Project Status — Stable Release**: The download is the native Android app, not a game. Try optional Boost in a Mobile Legends practice match before relying on it. It can change device-wide settings and does not guarantee lower ping or higher FPS. *(The interactive **TaDuwa Companion** demo above is a separate browser simulation with sample metrics. It does not run Shizuku or change device settings.)*
 
 ---
 
-## Release & Download (`v1.0.1`)
+## Release & Download
 
 TaDuwa's stable releases are published from the public [samananias/ta-duwa](https://github.com/samananias/ta-duwa) repository:
 
 - **Requirements**: Android 10 or newer (`minSdk 29`). Enable installation from your chosen source when prompted.
-- **Verify Your Download**: The [v1.0.1 release page](https://github.com/samananias/ta-duwa/releases/tag/v1.0.1) provides `TaDuwa-v1.0.1.apk` and its SHA-256 checksum file.
-- **Upgrade Compatibility**: The APK uses the same signing certificate as `v1.0.0`, so it can update that release in place.
-- **What's New**: Game Boost shows why the last launch applied or skipped Boost and can check the requested render scale against Android's reported configuration. Play only handles timeouts without launching during an in-flight settings change. The routine Boost notification is gone; incomplete cleanup still shows a **Restore pending** warning.
+- **Verify Your Download**: The [latest release page](https://github.com/samananias/ta-duwa/releases/latest) provides the APK, its SHA-256 checksum, and version-specific installation notes.
 
 ---
 
@@ -82,7 +80,7 @@ graph TD
   UI -. Optional AIDL .-> Shizuku["Shizuku UserService (UID 2000 Shell)"]
   Shizuku --> Boost[Game Mode & Render Scale Profiles]
   Shizuku --> Net[Scanning / Data Saver / Private DNS]
-  Shizuku --> Diag[Live Heat, Frame Stats & 12-Probe Jitter]
+  Shizuku --> Diag[Live Heat, Frame Stats & Network Status]
 ```
 
 ### 1. Play Hub & Device Readiness Snapshot
@@ -110,7 +108,7 @@ Powered by [Shizuku](https://shizuku.rikka.app/) via Android Wireless Debugging 
 | **Game Mode & Render Scale** | `Off` (default), `Performance` (100%), `Smooth GPU` (85%), `Cooling GPU` (75%) |
 | **Session & App Quieting** | Stops curated heavy third-party background apps while protecting system, input, Shizuku, the target game, and selected Keep Alive apps |
 | **Network Stability** | Limits background Wi-Fi/BLE scanning and enables Data Saver with temporary exemptions for the game and Keep Alive apps; optional Private DNS (`System`, `1.1.1.1`, `dns.google`) |
-| **Maintenance & Diagnostics** | Speed pre-compilation (`cmd package compile -m speed`), live heat and frame stats, 12-probe jitter and Wi-Fi diagnostics, plus **Verify Active Boost** |
+| **Maintenance & Diagnostics** | Speed pre-compilation (`cmd package compile -m speed`), live heat and frame stats, Wi-Fi diagnostics, plus **Verify Active Boost** |
 | **Restore** | Restores saved pre-Boost settings on request; optional auto-restore attempts recovery about a minute after the game leaves the foreground, not when a match ends |
 
 ---
