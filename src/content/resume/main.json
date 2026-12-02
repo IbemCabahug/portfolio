@@ -104,6 +104,24 @@
         "Built a native Java 17 Android game booster and recorder (initially targeting Mobile Legends with planned all-app support) featuring Play Hub, device checks, MediaProjection audio capture, Pop Icon overlay, and optional Shizuku AIDL controls.",
         "Verified v0.5.0 testing preview with 29 JVM unit tests, R8 minified release build, Android release lint, and explicit local latency/jitter diagnostic honesty boundaries."
       ]
+    },
+    {
+      "name": "KONEK — Offline Mobile Network Simulator",
+      "note": "AI-Assisted Build · v1.1.0",
+      "url": "https://github.com/IbemCabahug/konek",
+      "urlLabel": "github.com/IbemCabahug/konek",
+      "label": "GitHub",
+      "extraLinks": [
+        {
+          "url": "https://github.com/IbemCabahug/konek/releases/tag/v1.1.0",
+          "label": "APK Release",
+          "urlLabel": "github.com/IbemCabahug/konek/releases/tag/v1.1.0"
+        }
+      ],
+      "bullets": [
+        "Built an offline-first Capacitor 8 + React + TypeScript + React Flow Android network simulator featuring a Minimal Whiteboard workspace, discrete-event simulation engine, simulated host/Cisco IOS-style CLIs, animated packet envelopes, and OSI/TCP-IP PDU inspector.",
+        "Shipped v1.1.0 with 27 guided labs across 9 modules (including Follow the Packet troubleshooting), Teacher Lab Builder JSON import/export, 74 Vitest tests, 29 golden engine fixture checks, and Android CI."
+      ]
     }
   ],
   "education": [

@@ -99,6 +99,14 @@ export const JOURNAL_MILESTONES: JournalMilestone[] = [
     tagline: 'Native Java 17 Android game booster, recorder & optional Shizuku controls',
     iconName: 'terminal',
   },
+  {
+    id: 'konek',
+    title: 'KONEK Network Simulator',
+    category: 'dossier',
+    path: '/quests/konek',
+    tagline: 'Offline mobile network simulator with Minimal Whiteboard UI, IOS CLI & 27 labs',
+    iconName: 'code',
+  },
 
   // ── Part 3: Guild Feats & Deeds (Interactive Trials) ─────────────────
   {
@@ -279,6 +287,7 @@ export function detectMilestoneFromPath(pathname: string): string | null {
   if (clean === '/quests/mimic') return 'mimic';
   if (clean === '/quests/the-nest') return 'the-nest';
   if (clean === '/quests/ta-duwa') return 'ta-duwa';
+  if (clean === '/quests/konek') return 'konek';
   if (clean === '/quests') return 'quests';
   if (clean.startsWith('/messenger')) return 'messenger';
   if (clean.startsWith('/resume')) return 'resume';

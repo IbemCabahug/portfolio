@@ -25,7 +25,7 @@ name: Telemetry Refresh
 # repo on every push to main, that commit triggers a production build, which
 # re-runs the GitHub fetch and re-freezes the telemetry with real values.
 #
-# TRACKED: IbemCabahug/ArcaneTyper, IbemCabahug/mimic, samananias/ta-duwa.
+# TRACKED: IbemCabahug/ArcaneTyper, IbemCabahug/konek, IbemCabahug/mimic, samananias/ta-duwa.
 # NOT TRACKED: IbemCabahug/bits (permanent 301 redirect to samananias/bits) and
 # private projects without a public sourceUrl (such as The Nest).
 # Re-add BITS here once our own BITS repository is published under a name we control.
@@ -106,6 +106,7 @@ jobs:
           # samananias/bits). Private projects without a public sourceUrl are
           # intentionally omitted from telemetry tracking.
           REPOS="IbemCabahug/ArcaneTyper
+          IbemCabahug/konek
           IbemCabahug/mimic
           samananias/ta-duwa"
 
@@ -248,6 +249,7 @@ jobs:
 
           REPOS = [
               "IbemCabahug/ArcaneTyper",
+              "IbemCabahug/konek",
               "IbemCabahug/mimic",
               "samananias/ta-duwa",
           ]

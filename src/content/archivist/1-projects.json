@@ -33,6 +33,12 @@
       "response": "Inspect TaDuwa. A native Java 17 Android game booster, companion, and recorder starting with Mobile Legends and expanding to all apps—featuring MediaProjection game audio capture, a floating Pop Icon, and optional non-root Shizuku controls.",
       "offerLabel": "Inspect TaDuwa Case Study",
       "offerHref": "/quests/ta-duwa"
+    },
+    {
+      "label": "Show me offline mobile network simulation & protocol labs",
+      "response": "Inspect KONEK. An offline-first Android network simulator built with Capacitor, React, TypeScript, and React Flow—featuring a Minimal Whiteboard workspace, animated packet tracing, simulated Cisco IOS-style CLI, OSI/TCP-IP PDU inspector, and 27 guided labs.",
+      "offerLabel": "Inspect KONEK Case Study",
+      "offerHref": "/quests/konek"
     }
   ]
 }

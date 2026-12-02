@@ -7,8 +7,9 @@ import BitsLiveDemo from '../../components/BitsLiveDemo.astro';
 import MimicVaultSimulator from '../../components/simulators/MimicVaultSimulator.astro';
 import TheNestPreviewSimulator from '../../components/simulators/TheNestPreviewSimulator.astro';
 import TaDuwaPreviewSimulator from '../../components/simulators/TaDuwaPreviewSimulator.astro';
+import KonekPreviewSimulator from '../../components/simulators/KonekPreviewSimulator.astro';
 import MimicReleaseStatus from '../../components/MimicReleaseStatus.astro';
-import { getProjectTelemetry } from '../../lib/github';
+import { getProjectTelemetry, getLatestReleaseApk } from '../../lib/github';
 import { mimicRelease, isProjectDownloadEnabled } from '../../lib/mimic-release';
 
 export async function getStaticPaths() {
@@ -26,6 +27,15 @@ export async function getStaticPaths() {
 const { entry, prevProject, nextProject } = Astro.props;
 const { Content } = await render(entry);
 const telemetry = await getProjectTelemetry(entry.data.sourceUrl);
+const latestReleaseApk = entry.data.resolveLatestApk
+  ? await getLatestReleaseApk(entry.data.sourceUrl, entry.data.preferredApkName)
+  : null;
+
+const resolvedDownloadUrl = latestReleaseApk?.downloadUrl || entry.data.downloadUrl;
+const resolvedReleaseUrl = latestReleaseApk?.releaseUrl || entry.data.releaseUrl;
+const resolvedDownloadHelper = latestReleaseApk?.tagName
+  ? `Latest Android APK (${latestReleaseApk.tagName}) · Download hosted on GitHub`
+  : entry.data.downloadHelper || 'Android APK · Download hosted on GitHub';
 
 const isMimic = entry.data.slug === 'mimic';
 const isDownloadsEnabled = isProjectDownloadEnabled(entry.data.slug);
@@ -96,9 +106,9 @@ const isDownloadsEnabled = isProjectDownloadEnabled(entry.data.slug);
         {isDownloadsEnabled ? (
           <div class="flex flex-col gap-2.5">
             <div class="flex flex-wrap gap-4 items-center">
-              {entry.data.downloadUrl && (
+              {resolvedDownloadUrl && (
                 <a
-                  href={entry.data.downloadUrl}
+                  href={resolvedDownloadUrl}
                   class="inline-flex items-center gap-2 justify-center min-h-[44px] px-5 py-2 bg-[var(--wood-deep)] text-[var(--candle)] font-bold text-sm rounded border-2 border-[var(--brass)] hover:bg-black transition-colors focus-visible:outline-2 focus-visible:outline-[var(--brass)] focus-visible:outline-offset-2"
                   id="project-download-action"
                 >
@@ -106,20 +116,20 @@ const isDownloadsEnabled = isProjectDownloadEnabled(entry.data.slug);
                   <span>Download Android APK</span>
                 </a>
               )}
-              {entry.data.releaseUrl && (
+              {resolvedReleaseUrl && (
                 <a
-                  href={entry.data.releaseUrl}
+                  href={resolvedReleaseUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   class={`inline-flex items-center gap-2 justify-center min-h-[44px] px-5 py-2 font-bold text-sm rounded border-2 transition-colors focus-visible:outline-2 focus-visible:outline-[var(--brass)] focus-visible:outline-offset-2 ${
-                    entry.data.downloadUrl
+                    resolvedDownloadUrl
                       ? 'border-2 border-[var(--wood-deep)] text-[var(--wood-deep)] hover:bg-[var(--wood-deep)] hover:text-[var(--parchment)]'
                       : 'bg-[var(--wood-deep)] text-[var(--candle)] border-[var(--brass)] hover:bg-black'
                   }`}
                   id="project-release-action"
                 >
                   <ThematicIcon name="external" class="w-4 h-4" />
-                  <span>{entry.data.downloadUrl ? 'Release notes & installation' : 'Download for Android — release page'}</span>
+                  <span>{resolvedDownloadUrl ? 'Release notes & installation' : 'Download for Android — release page'}</span>
                 </a>
               )}
               {entry.data.liveUrl && !entry.data.allowFraming && (
@@ -146,11 +156,11 @@ const isDownloadsEnabled = isProjectDownloadEnabled(entry.data.slug);
                 </a>
               )}
             </div>
-            {entry.data.downloadUrl ? (
+            {resolvedDownloadUrl ? (
               <p class="text-xs text-[var(--ink)]/80 font-serif italic" id="project-download-helper">
-                {entry.data.downloadHelper || 'Android APK · Download hosted on GitHub'}
+                {resolvedDownloadHelper}
               </p>
-            ) : entry.data.releaseUrl ? (
+            ) : resolvedReleaseUrl ? (
               <p class="text-xs text-[var(--ink)]/80 font-serif italic" id="project-release-helper">
                 Android APK · Installation instructions and release notes on GitHub
               </p>
@@ -266,6 +276,10 @@ const isDownloadsEnabled = isProjectDownloadEnabled(entry.data.slug);
 
       {entry.data.slug === 'ta-duwa' && (
         <TaDuwaPreviewSimulator />
+      )}
+
+      {entry.data.slug === 'konek' && (
+        <KonekPreviewSimulator />
       )}
 
       <div class="quest-case-study prose max-w-none text-[var(--ink)]">

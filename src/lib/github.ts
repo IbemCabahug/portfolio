@@ -24,7 +24,15 @@ export interface RepoTelemetry {
   };
 }
 
+export interface LatestReleaseApk {
+  tagName: string;
+  downloadUrl: string;
+  releaseUrl: string;
+  assetName: string;
+}
+
 const telemetryCache = new Map<string, RepoTelemetry | null>();
+const releaseApkCache = new Map<string, LatestReleaseApk | null>();
 
 /**
  * Extracts owner and repo from a GitHub repository URL.
@@ -180,6 +188,107 @@ export async function getProjectTelemetry(sourceUrl?: string): Promise<RepoTelem
   } catch (error) {
     // Network timeout or offline build
     telemetryCache.set(cacheKey, null);
+    return null;
+  }
+}
+
+/**
+ * Resolves the latest installable Android APK from a repository's newest GitHub Release at build time.
+ * Prefers an exact fixed asset name (e.g. "KONEK.apk" via /releases/latest/download/KONEK.apk),
+ * then any signed non-unsigned .apk, then any debug .apk. Never picks *-unsigned.apk.
+ */
+export async function getLatestReleaseApk(
+  sourceUrl?: string,
+  preferredApkName?: string
+): Promise<LatestReleaseApk | null> {
+  if (!sourceUrl) return null;
+
+  const repoInfo = parseGitHubUrl(sourceUrl);
+  if (!repoInfo) return null;
+
+  const cacheKey = `${repoInfo.owner}/${repoInfo.repo}:${preferredApkName || ''}`.toLowerCase();
+  if (releaseApkCache.has(cacheKey)) {
+    return releaseApkCache.get(cacheKey) ?? null;
+  }
+
+  const headers: Record<string, string> = {
+    'User-Agent': 'Nhovem-Portfolio-Build-Telemetry',
+    Accept: 'application/vnd.github+json',
+  };
+
+  const token = typeof process !== 'undefined' ? process.env.GITHUB_TOKEN : undefined;
+  if (token) {
+    headers['Authorization'] = `Bearer ${token}`;
+  }
+
+  try {
+    let releaseData: any = null;
+    const latestRes = await fetch(
+      `https://api.github.com/repos/${repoInfo.owner}/${repoInfo.repo}/releases/latest`,
+      { headers, signal: AbortSignal.timeout(3500) }
+    );
+
+    if (latestRes.ok) {
+      releaseData = await latestRes.json();
+    } else if (latestRes.status === 404) {
+      const listRes = await fetch(
+        `https://api.github.com/repos/${repoInfo.owner}/${repoInfo.repo}/releases?per_page=10`,
+        { headers, signal: AbortSignal.timeout(3500) }
+      );
+      if (listRes.ok) {
+        const list = await listRes.json();
+        if (Array.isArray(list)) {
+          releaseData = list.find((r) => r && !r.draft && Array.isArray(r.assets));
+        }
+      }
+    }
+
+    if (!releaseData || !Array.isArray(releaseData.assets)) {
+      releaseApkCache.set(cacheKey, null);
+      return null;
+    }
+
+    const installableApks = releaseData.assets.filter(
+      (a: any) =>
+        typeof a?.name === 'string' &&
+        typeof a?.browser_download_url === 'string' &&
+        a.name.toLowerCase().endsWith('.apk') &&
+        !a.name.toLowerCase().includes('unsigned')
+    );
+
+    if (installableApks.length === 0) {
+      releaseApkCache.set(cacheKey, null);
+      return null;
+    }
+
+    const preferred = preferredApkName
+      ? installableApks.find((a: any) => a.name.toLowerCase() === preferredApkName.toLowerCase())
+      : undefined;
+    const signedRelease = installableApks.find((a: any) => !a.name.toLowerCase().includes('debug'));
+    const debugApk = installableApks.find((a: any) => a.name.toLowerCase().includes('debug'));
+    const chosen = preferred || signedRelease || debugApk || installableApks[0];
+
+    const isStableRelease = !releaseData.prerelease;
+    const releaseUrl = isStableRelease
+      ? `https://github.com/${repoInfo.owner}/${repoInfo.repo}/releases/latest`
+      : releaseData.html_url || `https://github.com/${repoInfo.owner}/${repoInfo.repo}/releases`;
+
+    const downloadUrl =
+      preferred && isStableRelease
+        ? `https://github.com/${repoInfo.owner}/${repoInfo.repo}/releases/latest/download/${preferred.name}`
+        : chosen.browser_download_url;
+
+    const resolved: LatestReleaseApk = {
+      tagName: typeof releaseData.tag_name === 'string' ? releaseData.tag_name : '',
+      downloadUrl,
+      releaseUrl,
+      assetName: chosen.name,
+    };
+
+    releaseApkCache.set(cacheKey, resolved);
+    return resolved;
+  } catch {
+    releaseApkCache.set(cacheKey, null);
     return null;
   }
 }

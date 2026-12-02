@@ -44,6 +44,8 @@ const projects = defineCollection({
     downloadUrl: z.url().optional(),
     releaseUrl: z.url().optional(),
     downloadHelper: z.string().optional(),
+    resolveLatestApk: z.boolean().optional(),
+    preferredApkName: z.string().optional(),
     privateRepoNote: z.string().optional(),
     privateRepoSubnote: z.string().optional(),
     allowFraming: z.boolean().optional(),

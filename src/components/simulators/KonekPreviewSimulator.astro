@@ -1,0 +1,1012 @@
+---
+---
+
+<style>
+  .konek-preview-card {
+    --konek-canvas: #FFFFFF;
+    --konek-bg: #F8FAFC;
+    --konek-ink: #0F172A;
+    --konek-muted: #475569;
+    --konek-border: #CBD5E1;
+    --konek-primary: #2563EB;
+    --konek-primary-dark: #1D4ED8;
+    --konek-primary-soft: #EFF6FF;
+    --konek-teal: #0F766E;
+    --konek-teal-soft: #CCFBF1;
+    --konek-danger: #B91C1C;
+    --konek-danger-soft: #FEE2E2;
+    --konek-warn-bg: #FEF3C7;
+    --konek-warn-ink: #78350F;
+  }
+
+  .konek-phone-screen {
+    background-color: var(--konek-bg);
+    color: var(--konek-ink);
+  }
+
+  .konek-whiteboard-canvas {
+    background-color: var(--konek-canvas);
+    background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+    background-size: 14px 14px;
+    border: 1.5px solid var(--konek-border);
+    border-radius: 12px;
+  }
+
+  .konek-card {
+    background-color: var(--konek-canvas);
+    border: 1.5px solid var(--konek-border);
+    border-radius: 12px;
+    padding: 11px;
+  }
+
+  .konek-muted {
+    color: var(--konek-muted);
+  }
+
+  .konek-ctrl-btn[aria-pressed="true"] {
+    background-color: #2563EB;
+    border-color: #93C5FD;
+    color: #FFFFFF;
+    font-weight: 700;
+  }
+
+  .konek-ctrl-btn[aria-pressed="false"] {
+    background-color: #162032;
+    border-color: #334155;
+    color: #E2E8F0;
+  }
+
+  .konek-ctrl-btn[aria-pressed="false"]:hover {
+    background-color: #1E293B;
+    color: #FFFFFF;
+  }
+
+  .konek-tab-pill {
+    border: 1.5px solid var(--konek-border);
+    background-color: var(--konek-canvas);
+    color: var(--konek-muted);
+    font-weight: 700;
+    transition: background-color 0.12s ease, color 0.12s ease, border-color 0.12s ease;
+  }
+
+  .konek-tab-pill[aria-pressed="true"] {
+    background-color: var(--konek-primary-soft);
+    border-color: var(--konek-primary);
+    color: var(--konek-primary-dark);
+  }
+
+  .konek-tab-pill[aria-pressed="false"]:hover {
+    background-color: #F1F5F9;
+    color: var(--konek-ink);
+  }
+
+  .konek-nav-tab {
+    border: 1.5px solid transparent;
+    color: var(--konek-muted);
+    transition: background-color 0.12s ease, color 0.12s ease, border-color 0.12s ease;
+  }
+
+  .konek-nav-tab[aria-selected="true"] {
+    background-color: var(--konek-primary-soft);
+    border-color: var(--konek-primary);
+    color: var(--konek-primary-dark);
+    font-weight: 800;
+  }
+
+  .konek-nav-tab[aria-selected="false"]:hover {
+    background-color: #F1F5F9;
+    color: var(--konek-ink);
+  }
+
+  .konek-node-btn {
+    cursor: pointer;
+    outline: none;
+  }
+
+  .konek-node-btn:focus-visible rect {
+    stroke: #1D4ED8;
+    stroke-width: 3;
+  }
+</style>
+
+<section
+  class="konek-preview-card my-8 p-3 sm:p-7 rounded-2xl border-2 border-blue-400/45 bg-[#0f141e] text-stone-100 shadow-2xl"
+  data-konek-preview
+  data-konek-mode="sandbox"
+  data-konek-inspector="configure"
+  aria-labelledby="konek-preview-heading"
+>
+  {/* Header */}
+  <div class="flex flex-wrap items-center justify-between gap-3 pb-4 mb-5 border-b border-blue-400/25">
+    <div class="flex items-center gap-3 min-w-0">
+      <div class="w-11 h-11 rounded-xl bg-[#162032] border border-blue-300/60 p-1 flex items-center justify-center shrink-0 shadow-md overflow-hidden">
+        <img
+          src="/art/projects/konek-icon.webp"
+          alt=""
+          width="44"
+          height="44"
+          class="w-full h-full object-contain rounded-lg"
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
+      <div class="min-w-0">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="text-[10px] sm:text-xs uppercase font-extrabold tracking-widest text-blue-300">
+            Android App UI Preview
+          </span>
+          <span class="px-2 py-0.5 rounded-full bg-[#172554] border border-blue-400/50 text-[10px] font-mono text-blue-200">
+            React Flow / Capacitor
+          </span>
+        </div>
+        <h3 id="konek-preview-heading" class="text-lg sm:text-2xl font-bold font-serif text-amber-100 leading-tight">
+          KONEK Whiteboard — Interactive Preview
+        </h3>
+      </div>
+    </div>
+
+    <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-emerald-950/75 border border-emerald-500/50 text-xs font-mono text-emerald-200">
+      <span class="w-2 h-2 rounded-full bg-emerald-400" aria-hidden="true"></span>
+      <span>Dummy Data Only · 0 Network Sockets</span>
+    </div>
+  </div>
+
+  {/* Static Browser Simulation Clarification Notice */}
+  <div
+    data-konek-simulation-notice
+    class="mb-5 p-3.5 sm:p-4 rounded-xl bg-[#161e2e] border border-amber-400/45 text-sm text-stone-200 flex items-start gap-3 shadow-sm"
+  >
+    <div aria-hidden="true" class="w-7 h-7 rounded-full bg-amber-500/15 text-[var(--candle)] flex items-center justify-center shrink-0 mt-0.5">
+      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+        <circle cx="12" cy="12" r="9" />
+        <path d="M12 11v6" />
+        <path d="M12 7h.01" />
+      </svg>
+    </div>
+    <div class="min-w-0 space-y-1">
+      <strong class="block text-amber-200 text-sm font-semibold">Browser simulation — dummy data only</strong>
+      <p class="leading-relaxed text-xs sm:text-sm text-stone-300">
+        This preview mirrors KONEK&rsquo;s real Lab L23 (<em>Follow the Packet</em>) topology using 100% dummy placeholder data running strictly in your browser with zero real network sockets or OS access. Download the Android APK above to run the full discrete-event engine and all 27 labs.
+      </p>
+    </div>
+  </div>
+
+  {/* Outer Interactive Controls Bar */}
+  <div class="mb-6 p-3 rounded-xl bg-[#0a0f18] border border-blue-400/25 grid grid-cols-1 md:grid-cols-2 gap-3">
+    <div class="flex flex-col gap-1.5">
+      <span class="text-[11px] font-mono uppercase tracking-wider text-blue-300 font-bold">Workspace Mode</span>
+      <div class="flex flex-wrap gap-2" role="group" aria-label="KONEK workspace mode">
+        <button
+          type="button"
+          class="konek-ctrl-btn inline-flex items-center gap-1.5 min-h-[44px] px-3 py-2 rounded-lg border text-xs font-mono cursor-pointer transition-colors focus-visible:outline-2 focus-visible:outline-blue-300 focus-visible:outline-offset-2"
+          data-konek-set-mode="sandbox"
+          aria-pressed="true"
+        >
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <rect x="3" y="3" width="7" height="7" rx="1" />
+            <rect x="14" y="3" width="7" height="7" rx="1" />
+            <rect x="8.5" y="14" width="7" height="7" rx="1" />
+            <path d="M10 6.5h4M12 10v4" />
+          </svg>
+          <span>Sandbox</span>
+        </button>
+        <button
+          type="button"
+          class="konek-ctrl-btn inline-flex items-center gap-1.5 min-h-[44px] px-3 py-2 rounded-lg border text-xs font-mono cursor-pointer transition-colors focus-visible:outline-2 focus-visible:outline-blue-300 focus-visible:outline-offset-2"
+          data-konek-set-mode="learning"
+          aria-pressed="false"
+        >
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z" />
+          </svg>
+          <span>Learning (B02)</span>
+        </button>
+        <button
+          type="button"
+          class="konek-ctrl-btn inline-flex items-center gap-1.5 min-h-[44px] px-3 py-2 rounded-lg border text-xs font-mono cursor-pointer transition-colors focus-visible:outline-2 focus-visible:outline-blue-300 focus-visible:outline-offset-2"
+          data-konek-set-mode="trouble"
+          aria-pressed="false"
+        >
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <circle cx="12" cy="12" r="9" />
+            <path d="M12 8v4M12 16h.01" />
+          </svg>
+          <span>Follow the Packet (L23)</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="flex flex-col gap-1.5">
+      <span class="text-[11px] font-mono uppercase tracking-wider text-blue-300 font-bold">Inspector Panel</span>
+      <div class="flex flex-wrap gap-2" role="group" aria-label="KONEK inspector tab">
+        <button
+          type="button"
+          class="konek-ctrl-btn inline-flex items-center gap-1.5 min-h-[44px] px-3 py-2 rounded-lg border text-xs font-mono cursor-pointer transition-colors focus-visible:outline-2 focus-visible:outline-blue-300 focus-visible:outline-offset-2"
+          data-konek-set-inspector="configure"
+          aria-pressed="true"
+        >
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <line x1="4" y1="6" x2="20" y2="6" />
+            <line x1="4" y1="12" x2="20" y2="12" />
+            <line x1="4" y1="18" x2="20" y2="18" />
+            <circle cx="9" cy="6" r="2" fill="currentColor" />
+            <circle cx="15" cy="12" r="2" fill="currentColor" />
+            <circle cx="11" cy="18" r="2" fill="currentColor" />
+          </svg>
+          <span>Configure</span>
+        </button>
+        <button
+          type="button"
+          class="konek-ctrl-btn inline-flex items-center gap-1.5 min-h-[44px] px-3 py-2 rounded-lg border text-xs font-mono cursor-pointer transition-colors focus-visible:outline-2 focus-visible:outline-blue-300 focus-visible:outline-offset-2"
+          data-konek-set-inspector="cli"
+          aria-pressed="false"
+        >
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <polyline points="4 17 10 11 4 5" />
+            <line x1="12" y1="19" x2="20" y2="19" />
+          </svg>
+          <span>CLI</span>
+        </button>
+        <button
+          type="button"
+          class="konek-ctrl-btn inline-flex items-center gap-1.5 min-h-[44px] px-3 py-2 rounded-lg border text-xs font-mono cursor-pointer transition-colors focus-visible:outline-2 focus-visible:outline-blue-300 focus-visible:outline-offset-2"
+          data-konek-set-inspector="pdu"
+          aria-pressed="false"
+        >
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <polygon points="12 2 2 7 12 12 22 7 12 2" />
+            <polyline points="2 12 12 17 22 12" />
+            <polyline points="2 17 12 22 22 17" />
+          </svg>
+          <span>OSI PDU</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  {/* Smartphone Chassis */}
+  <div class="flex justify-center my-2">
+    <div class="konek-phone-chassis relative w-full max-w-[390px] rounded-[36px] sm:rounded-[42px] p-2.5 sm:p-3.5 bg-gradient-to-b from-slate-800 via-slate-900 to-black border-4 border-slate-700/80 shadow-[0_25px_60px_-15px_rgba(0,0,0,0.85)]">
+      {/* Screen Glass */}
+      <div class="konek-phone-screen relative rounded-[28px] sm:rounded-[32px] overflow-hidden flex flex-col border border-slate-300">
+        {/* Mobile Status Bar */}
+        <div class="h-7 px-4 sm:px-5 flex items-center justify-between text-[11px] font-mono shrink-0 border-b border-slate-200 bg-white">
+          <span class="font-bold text-slate-900">9:41</span>
+          <div class="w-12 sm:w-14 h-3.5 rounded-full bg-slate-900" aria-hidden="true"></div>
+          <div class="flex items-center gap-1.5 text-[10px]">
+            <span class="px-1.5 py-0.5 rounded font-bold bg-[#EFF6FF] text-[#1D4ED8] border border-[#2563EB]">Dummy</span>
+            <span class="font-semibold text-slate-700">Offline</span>
+          </div>
+        </div>
+
+        {/* In-Simulator Dummy Data Banner */}
+        <div
+          data-konek-dummy-banner
+          class="px-3 py-1.5 text-[11px] leading-snug flex items-center justify-center gap-1.5 text-center border-b border-amber-300 bg-[#FEF3C7] text-[#78350F]"
+        >
+          <span class="font-extrabold uppercase tracking-wider shrink-0">Dummy Preview</span>
+          <span aria-hidden="true">·</span>
+          <span class="font-semibold">Simulated whiteboard data only — zero real network traffic.</span>
+        </div>
+
+        {/* App Top Bar */}
+        <div class="px-3.5 pt-3 pb-2.5 flex items-center justify-between gap-2 border-b border-slate-200 bg-white">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <img
+              src="/art/projects/konek-icon.webp"
+              alt=""
+              width="32"
+              height="32"
+              class="w-8 h-8 rounded-lg object-contain shrink-0 shadow-xs"
+              loading="lazy"
+              decoding="async"
+            />
+            <div class="min-w-0">
+              <p class="text-base font-extrabold tracking-tight leading-none text-slate-900">KONEK</p>
+              <p class="text-[11px] konek-muted font-medium truncate mt-0.5">Build. Connect. Simulate. Learn.</p>
+            </div>
+          </div>
+
+          <span
+            data-konek-mode-pill
+            class="px-2.5 py-1 rounded-full text-[10px] font-mono font-extrabold tracking-wider shrink-0 bg-[#EFF6FF] text-[#1D4ED8] border border-[#2563EB]"
+          >
+            SANDBOX
+          </span>
+        </div>
+
+        {/* Screen Body */}
+        <div class="p-3 space-y-3">
+          {/* Objective Banner Card */}
+          <div class="konek-card space-y-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <span data-konek-mode-label class="text-[10px] font-mono font-extrabold uppercase tracking-wider text-[#1D4ED8]">
+                Sandbox / Routed Two-LAN Topology
+              </span>
+              <span
+                data-konek-checks-pill
+                class="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-[#CCFBF1] text-[#0F766E] border border-[#0F766E]/40 shrink-0"
+              >
+                Free Edit
+              </span>
+            </div>
+            <h4 data-konek-objective-title class="text-sm font-extrabold text-slate-900 leading-snug">
+              Two-LAN Wired Office (192.168.1.0 &amp; .2.0)
+            </h4>
+            <p data-konek-objective-desc class="text-[11px] konek-muted leading-snug">
+              Tap any node on the Minimal Whiteboard to inspect ports, then press Send Packet to trace dummy hop-by-hop delivery from PC1 to SRV1 (192.168.2.80).
+            </p>
+
+            {/* Optional Hint & Repair Controls (visible in Learning & Troubleshooting modes) */}
+            <div data-konek-hint-row hidden class="pt-1 flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                data-konek-hint-toggle
+                aria-expanded="false"
+                class="min-h-[36px] px-2.5 py-1 rounded-lg border border-slate-300 bg-slate-50 hover:bg-slate-100 text-[11px] font-bold text-slate-800 cursor-pointer"
+              >
+                Reveal Hint
+              </button>
+              <button
+                type="button"
+                data-konek-repair-fault
+                hidden
+                class="min-h-[36px] px-2.5 py-1 rounded-lg border border-[#0F766E] bg-[#CCFBF1] hover:bg-[#99F6E4] text-[11px] font-extrabold text-[#0F766E] cursor-pointer"
+              >
+                Repair PC1 Gateway
+              </button>
+            </div>
+            <p
+              data-konek-hint-box
+              hidden
+              class="mt-1 p-2 rounded-lg bg-[#EFF6FF] border-l-3 border-[#2563EB] text-[11px] text-slate-800 leading-snug"
+            ></p>
+          </div>
+
+          {/* Interactive Minimal Whiteboard Topology Canvas (Exact PACKET_TICKET Topology) */}
+          <div class="konek-whiteboard-canvas p-2.5 space-y-2">
+            <div class="flex items-center justify-between gap-2 text-[10px] font-mono konek-muted">
+              <span>WHITEBOARD · TAP NODE TO INSPECT</span>
+              <span data-konek-canvas-clock class="font-bold text-slate-700">Clock: 0 ms</span>
+            </div>
+
+            <svg
+              viewBox="0 0 330 198"
+              class="w-full h-auto block select-none"
+              role="img"
+              aria-label="KONEK Lab L23 topology with PC1, PC2, Switch S1, Router R1, and Server SRV1"
+            >
+              {/* Links — all wired Ethernet matching PACKET_TICKET */}
+              <g fill="none" stroke-width="2.2" stroke-linecap="round">
+                {/* S1:p3 <-> R1:g0/0 */}
+                <path d="M126 98 L165 56" stroke="#0F766E" />
+                {/* R1:g0/1 <-> SRV1:eth0 */}
+                <path d="M195 56 L268 112" stroke="#0F766E" />
+                {/* PC1:eth0 <-> S1:p1 (Turns crimson dashed on L23 wrong-gateway fault) */}
+                <path data-konek-link="pc1" d="M64 152 L112 114" stroke="#0F766E" />
+                {/* PC2:eth0 <-> S1:p2 (Working wired control path) */}
+                <path d="M174 152 L134 114" stroke="#0F766E" />
+              </g>
+
+              {/* Fault Badge on L23 */}
+              <g data-konek-fault-badge visibility="hidden">
+                <rect x="26" y="102" width="62" height="18" rx="4" fill="#FEE2E2" stroke="#B91C1C" stroke-width="1.4" />
+                <text x="57" y="114" fill="#B91C1C" font-size="8.5" font-family="monospace" font-weight="800" text-anchor="middle">
+                  GW .1.254
+                </text>
+              </g>
+
+              {/* Nodes */}
+              <g class="konek-node-btn" data-konek-node="R1" tabindex="0" role="button" aria-label="Inspect Router R1">
+                <rect data-konek-node-box="R1" x="148" y="24" width="66" height="34" rx="8" fill="#EFF6FF" stroke="#2563EB" stroke-width="2.2" />
+                <text x="181" y="40" fill="#0F172A" font-size="10.5" font-weight="800" font-family="system-ui, sans-serif" text-anchor="middle">R1 · Router</text>
+                <text x="181" y="52" fill="#475569" font-size="8.5" font-family="monospace" text-anchor="middle">.1.1 / .2.1</text>
+              </g>
+
+              <g class="konek-node-btn" data-konek-node="S1" tabindex="0" role="button" aria-label="Inspect Switch S1">
+                <rect data-konek-node-box="S1" x="86" y="84" width="68" height="32" rx="6" fill="#FFFFFF" stroke="#64748B" stroke-width="1.6" />
+                <text x="120" y="99" fill="#0F172A" font-size="10" font-weight="700" font-family="system-ui, sans-serif" text-anchor="middle">S1 · Switch</text>
+                <text x="120" y="110" fill="#475569" font-size="8.5" font-family="monospace" text-anchor="middle">p1 · p2 · p3</text>
+              </g>
+
+              <g class="konek-node-btn" data-konek-node="PC1" tabindex="0" role="button" aria-label="Inspect Host PC1">
+                <rect data-konek-node-box="PC1" x="18" y="150" width="80" height="34" rx="6" fill="#FFFFFF" stroke="#64748B" stroke-width="1.6" />
+                <text x="58" y="165" fill="#0F172A" font-size="10" font-weight="700" font-family="system-ui, sans-serif" text-anchor="middle">PC1 (Host)</text>
+                <text x="58" y="177" fill="#475569" font-size="8.5" font-family="monospace" text-anchor="middle">192.168.1.10</text>
+              </g>
+
+              <g class="konek-node-btn" data-konek-node="PC2" tabindex="0" role="button" aria-label="Inspect Host PC2">
+                <rect data-konek-node-box="PC2" x="134" y="150" width="80" height="34" rx="6" fill="#FFFFFF" stroke="#64748B" stroke-width="1.6" />
+                <text x="174" y="165" fill="#0F172A" font-size="10" font-weight="700" font-family="system-ui, sans-serif" text-anchor="middle">PC2 (Control)</text>
+                <text x="174" y="177" fill="#475569" font-size="8.5" font-family="monospace" text-anchor="middle">192.168.1.20</text>
+              </g>
+
+              <g class="konek-node-btn" data-konek-node="SRV1" tabindex="0" role="button" aria-label="Inspect Server SRV1">
+                <rect data-konek-node-box="SRV1" x="232" y="110" width="82" height="36" rx="6" fill="#FFFFFF" stroke="#64748B" stroke-width="1.6" />
+                <text x="273" y="126" fill="#0F172A" font-size="10" font-weight="700" font-family="system-ui, sans-serif" text-anchor="middle">SRV1 · Server</text>
+                <text x="273" y="138" fill="#475569" font-size="8.5" font-family="monospace" text-anchor="middle">192.168.2.80</text>
+              </g>
+
+              {/* Animated Moving Packet Envelope Indicator */}
+              <g data-konek-packet-dot visibility="hidden" transform="translate(58, 146)">
+                <rect x="-12" y="-9" width="24" height="18" rx="4" fill="#2563EB" stroke="#FFFFFF" stroke-width="1.5" />
+                <path d="M-8,-4 L0,2 L8,-4" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+              </g>
+            </svg>
+
+            {/* Action Bar under Canvas */}
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-slate-200">
+              <button
+                type="button"
+                data-konek-send-packet
+                class="min-h-[40px] px-3 py-1.5 rounded-lg bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-bold cursor-pointer inline-flex items-center gap-1.5 shadow-xs"
+              >
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                  <rect x="2" y="4" width="20" height="16" rx="2" />
+                  <path d="m22 6-10 7L2 6" />
+                </svg>
+                <span>Send Packet (PC1 &rarr; SRV1)</span>
+              </button>
+              <span data-konek-selected-badge class="text-[10px] font-mono font-bold text-slate-600">
+                Selected: R1
+              </span>
+            </div>
+
+            <p
+              data-konek-packet-trace
+              class="p-2 rounded-lg bg-slate-50 border border-slate-200 text-[11px] font-mono font-semibold text-slate-800 leading-snug"
+            >
+              Ready — tap Send Packet to trace dummy ICMP hops from PC1 to SRV1 (192.168.2.80).
+            </p>
+          </div>
+
+          {/* Interactive Inspector Card */}
+          <div class="konek-card space-y-2.5">
+            <div class="grid grid-cols-3 gap-1.5" role="group" aria-label="In-phone inspector tabs">
+              <button
+                type="button"
+                data-konek-inline-inspector="configure"
+                aria-pressed="true"
+                class="konek-tab-pill min-h-[38px] px-2 py-1 rounded-lg text-[11px] cursor-pointer"
+              >
+                Configure
+              </button>
+              <button
+                type="button"
+                data-konek-inline-inspector="cli"
+                aria-pressed="false"
+                class="konek-tab-pill min-h-[38px] px-2 py-1 rounded-lg text-[11px] cursor-pointer"
+              >
+                CLI
+              </button>
+              <button
+                type="button"
+                data-konek-inline-inspector="pdu"
+                aria-pressed="false"
+                class="konek-tab-pill min-h-[38px] px-2 py-1 rounded-lg text-[11px] cursor-pointer"
+              >
+                OSI PDU
+              </button>
+            </div>
+
+            {/* Inspector Tab 1: Configure (Visible by default even without JS) */}
+            <div data-konek-inspector-panel="configure" class="space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <strong data-konek-cfg-name class="text-xs font-extrabold text-slate-900">R1 · Router</strong>
+                <span data-konek-cfg-status class="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-[#CCFBF1] text-[#0F766E]">
+                  Up (Dummy)
+                </span>
+              </div>
+              <dl class="grid grid-cols-2 gap-x-3 gap-y-1.5 text-[11px] bg-slate-50 p-2 rounded-lg border border-slate-200">
+                <div>
+                  <dt class="text-[9px] font-mono uppercase konek-muted font-bold">Interface</dt>
+                  <dd data-konek-cfg-port class="font-mono font-bold text-slate-900">g0/0, g0/1</dd>
+                </div>
+                <div>
+                  <dt class="text-[9px] font-mono uppercase konek-muted font-bold">IPv4 / Prefix</dt>
+                  <dd data-konek-cfg-ip class="font-mono font-bold text-slate-900">192.168.1.1/24</dd>
+                </div>
+                <div>
+                  <dt class="text-[9px] font-mono uppercase konek-muted font-bold">Gateway / Route</dt>
+                  <dd data-konek-cfg-gw class="font-mono font-bold text-slate-900">.1.0/24 &amp; .2.0/24</dd>
+                </div>
+                <div>
+                  <dt class="text-[9px] font-mono uppercase konek-muted font-bold">Role</dt>
+                  <dd data-konek-cfg-role class="font-mono font-bold text-slate-900">IOS Router</dd>
+                </div>
+              </dl>
+            </div>
+
+            {/* Inspector Tab 2: Simulated CLI */}
+            <div data-konek-inspector-panel="cli" hidden class="space-y-2">
+              <div class="flex flex-wrap gap-1.5">
+                <button
+                  type="button"
+                  data-konek-cli-cmd="ping"
+                  class="min-h-[34px] px-2 py-1 rounded bg-[#EFF6FF] border border-[#2563EB] text-[10px] font-mono font-bold text-[#1D4ED8] cursor-pointer"
+                >
+                  ping 192.168.2.80
+                </button>
+                <button
+                  type="button"
+                  data-konek-cli-cmd="ipconfig"
+                  class="min-h-[34px] px-2 py-1 rounded bg-slate-100 border border-slate-300 text-[10px] font-mono font-bold text-slate-800 cursor-pointer"
+                >
+                  ipconfig (PC1)
+                </button>
+                <button
+                  type="button"
+                  data-konek-cli-cmd="sh-ip"
+                  class="min-h-[34px] px-2 py-1 rounded bg-slate-100 border border-slate-300 text-[10px] font-mono font-bold text-slate-800 cursor-pointer"
+                >
+                  show ip int brief
+                </button>
+                <button
+                  type="button"
+                  data-konek-cli-cmd="cdp"
+                  class="min-h-[34px] px-2 py-1 rounded bg-slate-100 border border-slate-300 text-[10px] font-mono font-bold text-slate-800 cursor-pointer"
+                >
+                  show cdp neighbors
+                </button>
+              </div>
+              <pre
+                data-konek-cli-output
+                class="p-2.5 rounded-lg bg-[#0F172A] text-[#E2E8F0] font-mono text-[10px] leading-relaxed whitespace-pre-wrap break-words"
+              >R1# Tap a quick command above to preview simulated IOS/Host CLI output (dummy).</pre>
+            </div>
+
+            {/* Inspector Tab 3: Stacked OSI / TCP-IP PDU Inspector */}
+            <div data-konek-inspector-panel="pdu" hidden class="space-y-1.5 text-[10px] font-mono">
+              <div class="p-2 rounded bg-[#EFF6FF] border border-[#93C5FD] text-slate-900">
+                <strong class="block text-[#1D4ED8]">L4 / ICMP · Payload</strong>
+                <span data-konek-pdu-l4>ICMP Echo Request (PC1 &rarr; SRV1, seq=1)</span>
+              </div>
+              <div class="p-2 rounded bg-slate-50 border border-slate-300 text-slate-900">
+                <strong class="block text-slate-700">L3 / IPv4 · Routing Header</strong>
+                <span data-konek-pdu-l3>Src: 192.168.1.10 &rarr; Dst: 192.168.2.80 · Next-Hop R1 (192.168.1.1), TTL 64</span>
+              </div>
+              <div class="p-2 rounded bg-slate-50 border border-slate-300 text-slate-900">
+                <strong class="block text-slate-700">L2 / Ethernet II · Frame</strong>
+                <span data-konek-pdu-l2>Src MAC PC1 &rarr; Dst MAC R1:g0/0 (via S1:p1 &rarr; p3)</span>
+              </div>
+              <div class="p-2 rounded bg-[#CCFBF1]/60 border border-[#0F766E]/40 text-[#0F766E]">
+                <strong class="block">L1 / Physical · Virtual Link</strong>
+                <span data-konek-pdu-l1>1000BASE-T Wired · Deterministic Virtual Clock</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* In-Phone Bottom Navigation Bar — crisp monochrome SVGs */}
+        <nav class="px-2 py-1.5 grid grid-cols-3 gap-1.5 text-[10px] bg-white border-t border-slate-200" aria-label="KONEK preview modes">
+          <button
+            type="button"
+            data-konek-tab="sandbox"
+            aria-selected="true"
+            class="konek-nav-tab min-h-[42px] rounded-xl flex flex-col items-center justify-center gap-0.5 cursor-pointer"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+              <rect x="3" y="3" width="7" height="7" rx="1" />
+              <rect x="14" y="3" width="7" height="7" rx="1" />
+              <rect x="8.5" y="14" width="7" height="7" rx="1" />
+            </svg>
+            <span>Sandbox</span>
+          </button>
+          <button
+            type="button"
+            data-konek-tab="learning"
+            aria-selected="false"
+            class="konek-nav-tab min-h-[42px] rounded-xl flex flex-col items-center justify-center gap-0.5 cursor-pointer"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+              <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z" />
+            </svg>
+            <span>Labs</span>
+          </button>
+          <button
+            type="button"
+            data-konek-tab="trouble"
+            aria-selected="false"
+            class="konek-nav-tab min-h-[42px] rounded-xl flex flex-col items-center justify-center gap-0.5 cursor-pointer"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+              <circle cx="12" cy="12" r="9" />
+              <path d="M12 8v4M12 16h.01" />
+            </svg>
+            <span>L23 Fault</span>
+          </button>
+        </nav>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  let konekPreviewAbort: AbortController | null = null;
+  const konekTimers = new Set<number>();
+
+  function clearKonekTimers() {
+    konekTimers.forEach((id) => window.clearTimeout(id));
+    konekTimers.clear();
+  }
+
+  function initKonekPreview() {
+    konekPreviewAbort?.abort();
+    clearKonekTimers();
+    konekPreviewAbort = new AbortController();
+    const { signal } = konekPreviewAbort;
+
+    const roots = document.querySelectorAll<HTMLElement>('[data-konek-preview]');
+    roots.forEach((root) => {
+      type ModeName = 'sandbox' | 'learning' | 'trouble';
+      type InspectorName = 'configure' | 'cli' | 'pdu';
+      type NodeId = 'R1' | 'S1' | 'PC1' | 'PC2' | 'SRV1';
+
+      let mode: ModeName = 'sandbox';
+      let selectedNode: NodeId = 'R1';
+      let faultRepaired = false;
+      let hintOpen = false;
+      let simClockMs = 0;
+
+      const modePill = root.querySelector<HTMLElement>('[data-konek-mode-pill]');
+      const modeLabel = root.querySelector<HTMLElement>('[data-konek-mode-label]');
+      const checksPill = root.querySelector<HTMLElement>('[data-konek-checks-pill]');
+      const objTitle = root.querySelector<HTMLElement>('[data-konek-objective-title]');
+      const objDesc = root.querySelector<HTMLElement>('[data-konek-objective-desc]');
+      const hintRow = root.querySelector<HTMLElement>('[data-konek-hint-row]');
+      const hintToggle = root.querySelector<HTMLButtonElement>('[data-konek-hint-toggle]');
+      const hintBox = root.querySelector<HTMLElement>('[data-konek-hint-box]');
+      const repairBtn = root.querySelector<HTMLButtonElement>('[data-konek-repair-fault]');
+
+      const pc1Link = root.querySelector<SVGPathElement>('[data-konek-link="pc1"]');
+      const faultBadge = root.querySelector<SVGGElement>('[data-konek-fault-badge]');
+      const packetDot = root.querySelector<SVGGElement>('[data-konek-packet-dot]');
+      const canvasClock = root.querySelector<HTMLElement>('[data-konek-canvas-clock]');
+      const selectedBadge = root.querySelector<HTMLElement>('[data-konek-selected-badge]');
+      const packetTrace = root.querySelector<HTMLElement>('[data-konek-packet-trace]');
+
+      const cfgName = root.querySelector<HTMLElement>('[data-konek-cfg-name]');
+      const cfgStatus = root.querySelector<HTMLElement>('[data-konek-cfg-status]');
+      const cfgPort = root.querySelector<HTMLElement>('[data-konek-cfg-port]');
+      const cfgIp = root.querySelector<HTMLElement>('[data-konek-cfg-ip]');
+      const cfgGw = root.querySelector<HTMLElement>('[data-konek-cfg-gw]');
+      const cfgRole = root.querySelector<HTMLElement>('[data-konek-cfg-role]');
+
+      const cliOutput = root.querySelector<HTMLElement>('[data-konek-cli-output]');
+      const pduL3 = root.querySelector<HTMLElement>('[data-konek-pdu-l3]');
+      const pduL2 = root.querySelector<HTMLElement>('[data-konek-pdu-l2]');
+
+      const setPressedGroup = (selector: string, attr: string, val: string) => {
+        root.querySelectorAll<HTMLButtonElement>(selector).forEach((btn) => {
+          btn.setAttribute('aria-pressed', btn.getAttribute(attr) === val ? 'true' : 'false');
+        });
+      };
+
+      const isFaultActive = () => mode === 'trouble' && !faultRepaired;
+
+      const getNodeSpecs = (): Record<NodeId, { name: string; status: string; fault: boolean; port: string; ip: string; gw: string; role: string }> => {
+        const broken = isFaultActive();
+        return {
+          R1: {
+            name: 'R1 · Router',
+            status: 'Up (Dummy)',
+            fault: false,
+            port: 'g0/0, g0/1',
+            ip: '192.168.1.1 / .2.1',
+            gw: 'Connected LANs',
+            role: 'IOS Router',
+          },
+          S1: {
+            name: 'S1 · Switch',
+            status: 'Up (Dummy)',
+            fault: false,
+            port: 'p1, p2, p3',
+            ip: 'L2 Switching',
+            gw: 'MAC Forwarding',
+            role: 'Ethernet Switch',
+          },
+          PC1: {
+            name: 'PC1 · Wired Host',
+            status: broken ? 'Bad Gateway' : 'Up (Dummy)',
+            fault: broken,
+            port: 'eth0 (S1:p1)',
+            ip: '192.168.1.10/24',
+            gw: broken ? '192.168.1.254 (!)' : '192.168.1.1',
+            role: 'Workstation',
+          },
+          PC2: {
+            name: 'PC2 · Wired Host',
+            status: 'Up (Control)',
+            fault: false,
+            port: 'eth0 (S1:p2)',
+            ip: '192.168.1.20/24',
+            gw: '192.168.1.1',
+            role: 'Control Host',
+          },
+          SRV1: {
+            name: 'SRV1 · Server',
+            status: 'Up (Dummy)',
+            fault: false,
+            port: 'eth0 (R1:g0/1)',
+            ip: '192.168.2.80/24',
+            gw: '192.168.2.1',
+            role: 'Remote Server',
+          },
+        };
+      };
+
+      const syncNodeSelection = () => {
+        const specs = getNodeSpecs();
+        const spec = specs[selectedNode];
+
+        root.querySelectorAll<SVGRectElement>('[data-konek-node-box]').forEach((box) => {
+          const id = box.getAttribute('data-konek-node-box') as NodeId;
+          const isSel = id === selectedNode;
+          const isBad = id === 'PC1' && isFaultActive();
+          box.setAttribute('fill', isBad ? '#FEE2E2' : isSel ? '#EFF6FF' : '#FFFFFF');
+          box.setAttribute('stroke', isBad ? '#B91C1C' : isSel ? '#2563EB' : '#64748B');
+          box.setAttribute('stroke-width', isSel || isBad ? '2.2' : '1.6');
+        });
+
+        if (selectedBadge) selectedBadge.textContent = `Selected: ${selectedNode}`;
+        if (cfgName) cfgName.textContent = spec.name;
+        if (cfgPort) cfgPort.textContent = spec.port;
+        if (cfgIp) cfgIp.textContent = spec.ip;
+        if (cfgGw) cfgGw.textContent = spec.gw;
+        if (cfgRole) cfgRole.textContent = spec.role;
+        if (cfgStatus) {
+          cfgStatus.textContent = spec.status;
+          cfgStatus.className = spec.fault
+            ? 'px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-[#FEE2E2] text-[#B91C1C]'
+            : 'px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-[#CCFBF1] text-[#0F766E]';
+        }
+      };
+
+      const syncModeUI = () => {
+        const broken = isFaultActive();
+        root.dataset.konekMode = mode;
+        setPressedGroup('[data-konek-set-mode]', 'data-konek-set-mode', mode);
+        root.querySelectorAll<HTMLButtonElement>('[data-konek-tab]').forEach((tab) => {
+          tab.setAttribute('aria-selected', tab.getAttribute('data-konek-tab') === mode ? 'true' : 'false');
+        });
+
+        if (modePill) {
+          modePill.textContent = mode === 'sandbox' ? 'SANDBOX' : mode === 'learning' ? 'LAB B02' : 'LAB L23';
+          modePill.className = broken
+            ? 'px-2.5 py-1 rounded-full text-[10px] font-mono font-extrabold tracking-wider shrink-0 bg-[#FEE2E2] text-[#B91C1C] border border-[#B91C1C]'
+            : 'px-2.5 py-1 rounded-full text-[10px] font-mono font-extrabold tracking-wider shrink-0 bg-[#EFF6FF] text-[#1D4ED8] border border-[#2563EB]';
+        }
+
+        if (mode === 'sandbox') {
+          if (modeLabel) modeLabel.textContent = 'Sandbox / Routed Two-LAN Topology';
+          if (checksPill) {
+            checksPill.textContent = 'Free Edit';
+            checksPill.className = 'px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-[#CCFBF1] text-[#0F766E] border border-[#0F766E]/40 shrink-0';
+          }
+          if (objTitle) objTitle.textContent = 'Two-LAN Wired Office (192.168.1.0 & .2.0)';
+          if (objDesc) objDesc.textContent = 'Tap any node on the Minimal Whiteboard to inspect ports, then press Send Packet to trace dummy hop-by-hop delivery from PC1 to SRV1 (192.168.2.80).';
+          if (hintRow) hintRow.hidden = true;
+          if (hintBox) hintBox.hidden = true;
+          if (repairBtn) repairBtn.hidden = true;
+        } else if (mode === 'learning') {
+          if (modeLabel) modeLabel.textContent = 'Learning / Module 0 · OSI & Gateways (B02)';
+          if (checksPill) {
+            checksPill.textContent = 'Guided Lab';
+            checksPill.className = 'px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-[#EFF6FF] text-[#1D4ED8] border border-[#2563EB]/40 shrink-0';
+          }
+          if (objTitle) objTitle.textContent = 'How Switches (L2) & Routers (L3) Forward Packets';
+          if (objDesc) objDesc.textContent = 'S1 switches local frames on 192.168.1.0/24 by MAC, while R1 routes off-subnet packets from PC1 (.1.10) toward SRV1 (.2.80).';
+          if (hintRow) hintRow.hidden = false;
+          if (repairBtn) repairBtn.hidden = true;
+          if (hintBox) {
+            hintBox.textContent = 'Hint (Dummy): Local pings (PC1 -> PC2) stay inside S1 at Layer 2; remote pings (PC1 -> SRV1) require PC1’s default gateway (192.168.1.1 on R1).';
+            hintBox.hidden = !hintOpen;
+          }
+        } else {
+          if (modeLabel) modeLabel.textContent = 'Troubleshooting / Module 8 · Lab L23';
+          if (objTitle) objTitle.textContent = 'Follow the Packet: One PC Offline?';
+          if (objDesc) {
+            objDesc.textContent = broken
+              ? 'Ticket: PC1 can ping PC2 (192.168.1.20) but not SRV1 (192.168.2.80). PC2 can reach both. Restore PC1 access without breaking either working path.'
+              : 'Repaired! PC1 default gateway restored to 192.168.1.1 — all three paths (PC1->PC2, PC2->SRV1, PC1->SRV1) verified (dummy grade).';
+          }
+          if (checksPill) {
+            checksPill.textContent = broken ? '2/3 Checks' : '3/3 PASS';
+            checksPill.className = broken
+              ? 'px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-[#FEE2E2] text-[#B91C1C] border border-[#B91C1C]/40 shrink-0'
+              : 'px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-[#CCFBF1] text-[#0F766E] border border-[#0F766E]/40 shrink-0';
+          }
+          if (hintRow) hintRow.hidden = false;
+          if (repairBtn) {
+            repairBtn.hidden = false;
+            repairBtn.textContent = broken ? 'Repair PC1 Gateway' : 'Re-Inject Fault';
+          }
+          if (hintBox) {
+            hintBox.textContent = 'Hint (L23): Compare PC1’s default gateway (192.168.1.254) with PC2’s (192.168.1.1). Nobody owns .1.254 — R1 owns 192.168.1.1 on this LAN.';
+            hintBox.hidden = !hintOpen;
+          }
+        }
+
+        if (pc1Link) {
+          pc1Link.setAttribute('stroke', broken ? '#B91C1C' : '#0F766E');
+          pc1Link.setAttribute('stroke-dasharray', broken ? '5 4' : 'none');
+        }
+        if (faultBadge) faultBadge.setAttribute('visibility', broken ? 'visible' : 'hidden');
+
+        if (pduL3) {
+          pduL3.textContent = broken
+            ? 'Src: 192.168.1.10 -> Dst: 192.168.2.80 · Next-Hop 192.168.1.254 (UNRESOLVED)'
+            : 'Src: 192.168.1.10 -> Dst: 192.168.2.80 · Next-Hop R1 (192.168.1.1), TTL 64';
+        }
+        if (pduL2) {
+          pduL2.textContent = broken
+            ? 'ARP Who-has 192.168.1.254? -> No Reply on 192.168.1.0/24 (Packet Dropped)'
+            : 'Src MAC PC1 -> Dst MAC R1:g0/0 (Ethernet II via S1:p1 -> p3)';
+        }
+
+        syncNodeSelection();
+      };
+
+      const applyInspector = (next: InspectorName) => {
+        root.dataset.konekInspector = next;
+        setPressedGroup('[data-konek-set-inspector]', 'data-konek-set-inspector', next);
+        setPressedGroup('[data-konek-inline-inspector]', 'data-konek-inline-inspector', next);
+        root.querySelectorAll<HTMLElement>('[data-konek-inspector-panel]').forEach((panel) => {
+          panel.hidden = panel.getAttribute('data-konek-inspector-panel') !== next;
+        });
+      };
+
+      // Mode selectors (outer + bottom phone tabs)
+      const handleModeChange = (val: string | null) => {
+        const nextMode: ModeName = val === 'learning' || val === 'trouble' ? val : 'sandbox';
+        mode = nextMode;
+        hintOpen = false;
+        if (hintToggle) {
+          hintToggle.setAttribute('aria-expanded', 'false');
+          hintToggle.textContent = 'Reveal Hint';
+        }
+        if (nextMode === 'trouble') {
+          faultRepaired = false;
+          selectedNode = 'PC1';
+        }
+        syncModeUI();
+      };
+
+      root.querySelectorAll<HTMLButtonElement>('[data-konek-set-mode]').forEach((btn) => {
+        btn.addEventListener('click', () => handleModeChange(btn.getAttribute('data-konek-set-mode')), { signal });
+      });
+
+      root.querySelectorAll<HTMLButtonElement>('[data-konek-tab]').forEach((btn) => {
+        btn.addEventListener('click', () => handleModeChange(btn.getAttribute('data-konek-tab')), { signal });
+      });
+
+      // Inspector selectors (outer + inline)
+      const handleInspectorChange = (val: string | null) => {
+        const next: InspectorName = val === 'cli' || val === 'pdu' ? val : 'configure';
+        applyInspector(next);
+      };
+
+      root.querySelectorAll<HTMLButtonElement>('[data-konek-set-inspector]').forEach((btn) => {
+        btn.addEventListener('click', () => handleInspectorChange(btn.getAttribute('data-konek-set-inspector')), { signal });
+      });
+
+      root.querySelectorAll<HTMLButtonElement>('[data-konek-inline-inspector]').forEach((btn) => {
+        btn.addEventListener('click', () => handleInspectorChange(btn.getAttribute('data-konek-inline-inspector')), { signal });
+      });
+
+      // Node clicks on SVG whiteboard
+      root.querySelectorAll<SVGGElement>('[data-konek-node]').forEach((nodeEl) => {
+        const pick = () => {
+          const id = nodeEl.getAttribute('data-konek-node') as NodeId | null;
+          if (!id) return;
+          selectedNode = id;
+          syncNodeSelection();
+        };
+        nodeEl.addEventListener('click', pick, { signal });
+        nodeEl.addEventListener('keydown', (e: KeyboardEvent) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            pick();
+          }
+        }, { signal });
+      });
+
+      // Hint toggle
+      hintToggle?.addEventListener('click', () => {
+        hintOpen = !hintOpen;
+        hintToggle.setAttribute('aria-expanded', hintOpen ? 'true' : 'false');
+        hintToggle.textContent = hintOpen ? 'Hide Hint' : 'Reveal Hint';
+        if (hintBox) hintBox.hidden = !hintOpen;
+      }, { signal });
+
+      // Repair / Re-inject L23 fault
+      repairBtn?.addEventListener('click', () => {
+        faultRepaired = !faultRepaired;
+        syncModeUI();
+        if (packetTrace) {
+          packetTrace.textContent = faultRepaired
+            ? 'Dummy Repair Applied: PC1 gateway set to 192.168.1.1 (R1). Press Send Packet to verify PC1 -> SRV1!'
+            : 'Dummy Fault Re-Injected: PC1 gateway reverted to 192.168.1.254.';
+        }
+      }, { signal });
+
+      // Send Packet hop trace
+      root.querySelector<HTMLButtonElement>('[data-konek-send-packet]')?.addEventListener('click', () => {
+        clearKonekTimers();
+        const broken = isFaultActive();
+        const hops = broken
+          ? [
+              { x: 58, y: 150, text: 'Hop 1 (0 ms): PC1 broadcasts ARP Who-has 192.168.1.254?' },
+              { x: 88, y: 126, text: 'DROPPED (4 ms): Nobody owns 192.168.1.254 on this LAN — R1 owns 192.168.1.1 (L23 Fault).' },
+            ]
+          : [
+              { x: 58, y: 150, text: 'Hop 1 (1 ms): PC1 (192.168.1.10) -> S1:p1 (Ethernet II frame)' },
+              { x: 120, y: 98, text: 'Hop 2 (2 ms): S1:p3 -> R1:g0/0 (192.168.1.1 gateway)' },
+              { x: 181, y: 42, text: 'Hop 3 (3 ms): R1 routes 192.168.1.10 -> 192.168.2.80 out g0/1 (TTL 63)' },
+              { x: 273, y: 124, text: 'DELIVERED (5 ms): SRV1 (192.168.2.80) returned ICMP Echo Reply (Dummy Trace OK).' },
+            ];
+
+        if (packetDot) packetDot.setAttribute('visibility', 'visible');
+        hops.forEach((hop, idx) => {
+          const id = window.setTimeout(() => {
+            if (packetDot) packetDot.setAttribute('transform', `translate(${hop.x}, ${hop.y})`);
+            simClockMs += idx === 0 ? 1 : 2;
+            if (canvasClock) canvasClock.textContent = `Clock: ${simClockMs} ms`;
+            if (packetTrace) packetTrace.textContent = hop.text;
+          }, idx * 280);
+          konekTimers.add(id);
+        });
+      }, { signal });
+
+      // Simulated CLI quick commands
+      root.querySelectorAll<HTMLButtonElement>('[data-konek-cli-cmd]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const cmd = btn.getAttribute('data-konek-cli-cmd');
+          const broken = isFaultActive();
+          if (!cliOutput) return;
+          if (cmd === 'ping') {
+            cliOutput.textContent = broken
+              ? 'PC1> ping 192.168.2.80\nRequest timed out (ARP unresolved for gateway 192.168.1.254).\nPackets: Sent = 4, Received = 0, Lost = 4 (100% loss) [DUMMY]'
+              : 'PC1> ping 192.168.2.80\nReply from 192.168.2.80: bytes=32 time=5ms TTL=63\nPackets: Sent = 4, Received = 4, Lost = 0 (0% loss) [DUMMY]';
+          } else if (cmd === 'ipconfig') {
+            cliOutput.textContent = [
+              'PC1> ipconfig',
+              'Interface eth0: UP',
+              '  IPv4 Address : 192.168.1.10/24',
+              `  Default GW   : ${broken ? '192.168.1.254  <-- mismatch (R1 is .1.1)' : '192.168.1.1'}`,
+              '[DUMMY SIMULATED OUTPUT]',
+            ].join('\n');
+          } else if (cmd === 'sh-ip') {
+            cliOutput.textContent = [
+              'R1# show ip interface brief',
+              'Interface  IP-Address    Status  Protocol',
+              'g0/0       192.168.1.1   up      up',
+              'g0/1       192.168.2.1   up      up',
+              '[DUMMY SIMULATED OUTPUT]',
+            ].join('\n');
+          } else {
+            cliOutput.textContent = [
+              'R1# show cdp neighbors',
+              'Device ID  Local Intrfce  Platform  Port ID',
+              'S1         g0/0           Switch    p3',
+              'SRV1       g0/1           Server    eth0',
+              '[DUMMY SIMULATED OUTPUT]',
+            ].join('\n');
+          }
+        }, { signal });
+      });
+
+      syncModeUI();
+      applyInspector('configure');
+    });
+  }
+
+  document.addEventListener('astro:page-load', initKonekPreview);
+  document.addEventListener('astro:before-swap', () => {
+    konekPreviewAbort?.abort();
+    konekPreviewAbort = null;
+    clearKonekTimers();
+  });
+</script>

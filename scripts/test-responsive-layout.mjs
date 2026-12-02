@@ -80,6 +80,7 @@ const MULTI_ROUTES = [
   '/quests/arcanetyper/',
   '/quests/ta-duwa/',
   '/quests/the-nest/',
+  '/quests/konek/',
   '/simple/',
   '/resume/',
   '/about/',
@@ -501,7 +502,7 @@ async function run() {
     }
     console.log('  [Messenger] Scene hotspots verified with >=44px hit targets and active pointer events. PASSED.');
 
-    // 4. Tavern Quest Board Popup (#dialog-questboard) with 5 project cards
+    // 4. Tavern Quest Board Popup (#dialog-questboard) with 6 project cards
     for (const qbVp of [{ width: 1280, height: 720 }, { width: 844, height: 390 }]) {
       await page.goto(`${server.origin}/tavern/`, { waitUntil: 'domcontentloaded', timeout: 60000 });
       await page.setViewport(qbVp);
@@ -514,7 +515,7 @@ async function run() {
       const qbState = await page.evaluate((vpH, vpW) => {
         const dialog = document.getElementById('dialog-questboard');
         const closeBtn = dialog ? dialog.querySelector('.close-panel-btn') : null;
-        const slugs = ['arcanetyper', 'bits', 'mimic', 'ta-duwa', 'the-nest'];
+        const slugs = ['arcanetyper', 'bits', 'mimic', 'ta-duwa', 'the-nest', 'konek'];
         const missing = slugs.filter((s) => !dialog?.querySelector(`#bounty-${s}`));
         const dRect = dialog ? dialog.getBoundingClientRect() : null;
         const cRect = closeBtn ? closeBtn.getBoundingClientRect() : null;
@@ -529,7 +530,7 @@ async function run() {
       }, qbVp.height, qbVp.width);
 
       assert.ok(qbState.open, `Quest Board dialog must open at ${qbVp.width}x${qbVp.height}`);
-      assert.equal(qbState.cardCount, 5, `Quest Board dialog must render 5 bounty cards at ${qbVp.width}x${qbVp.height}`);
+      assert.equal(qbState.cardCount, 6, `Quest Board dialog must render 6 bounty cards at ${qbVp.width}x${qbVp.height}`);
       assert.deepEqual(qbState.missing, [], `Missing bounty cards at ${qbVp.width}x${qbVp.height}: ${qbState.missing.join(', ')}`);
       assert.ok(qbState.noHorizontalOverflow, `Quest Board dialog must not overflow horizontally at ${qbVp.width}x${qbVp.height}`);
       assert.ok(qbState.dialogFitsHeight, `Quest Board dialog must fit viewport height at ${qbVp.width}x${qbVp.height}`);
@@ -538,7 +539,7 @@ async function run() {
       await page.keyboard.press('Escape');
       await page.waitForSelector('#dialog-questboard[hidden]', { timeout: 5000 });
     }
-    console.log('  [QuestBoard] 5 bounty slips verified at 1280x720 and 844x390, Escape closes cleanly. PASSED.');
+    console.log('  [QuestBoard] 6 bounty slips verified at 1280x720 and 844x390, Escape closes cleanly. PASSED.');
 
     // ==========================================
     // Phase 6: Orientation Flip (Resize without reload)
