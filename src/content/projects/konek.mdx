@@ -7,8 +7,8 @@ stack: ["TypeScript", "React", "React Flow", "Capacitor 8", "Vitest"]
 featured: true
 thumbnail: "/art/projects/konek-icon.webp"
 order: 6
-summary: "An offline-first educational network simulator for Android smartphones with a Minimal Whiteboard topology workspace, deterministic discrete-event simulation engine, simulated host and Cisco IOS-style CLIs, animated packet envelopes, OSI/TCP-IP PDU inspector, and 27 guided labs across 9 modules."
-downloadUrl: "https://github.com/IbemCabahug/konek/releases/download/v1.1.0/konek-v1.1.0-debug.apk"
+summary: "An offline-first educational network simulator for Android smartphones with a Minimal Whiteboard topology workspace, deterministic discrete-event simulation engine, simulated host and Cisco IOS-style CLIs, animated packet envelopes, OSI/TCP-IP PDU inspector, Layer 3 SVI switching, and 28 guided labs across 9 modules."
+downloadUrl: "https://github.com/IbemCabahug/konek/releases/latest/download/KONEK.apk"
 releaseUrl: "https://github.com/IbemCabahug/konek/releases/latest"
 sourceUrl: "https://github.com/IbemCabahug/konek"
 downloadHelper: "Latest Android APK · Download hosted on GitHub"
@@ -20,14 +20,14 @@ preferredApkName: "KONEK.apk"
 
 **KONEK** (`io.konek.app` — *"Build. Connect. Simulate. Learn."*) is an offline-first educational network simulator built for Android smartphones using **TypeScript**, **React**, **React Flow**, and **Capacitor 8**.
 
-Designed around a clean **Minimal Whiteboard** workspace tailored for phone touchscreens, KONEK brings a deterministic discrete-event networking engine, simulated host and Cisco IOS-style CLIs, animated hop-by-hop packet tracing, a stacked **OSI / TCP-IP PDU Inspector**, and a structured **9-module, 27-lab curriculum** directly into an offline mobile APK.
+Designed around a clean **Minimal Whiteboard** workspace tailored for phone touchscreens, KONEK brings a deterministic discrete-event networking engine, simulated host and Cisco IOS-style CLIs, animated hop-by-hop packet tracing, a stacked **OSI / TCP-IP PDU Inspector**, Layer 3 multilayer switching (`l3switch` with SVIs & `ip routing`), and a structured **9-module, 28-lab curriculum** directly into an offline mobile APK.
 
 ### Educational Scope & Honest Abstractions
 
 - **Virtual Clock Simulation Only**: Every frame, ARP lookup, routing decision, and ping runs inside a deterministic local simulation engine—KONEK never opens real OS sockets, modifies phone networking, or requires root/VPN access.
-- **Documented CLI Subset**: Host commands and Cisco IOS-style syntax (`hostname`, `show cdp neighbors`, `write memory`, `show startup-config`, `reload`, VLAN/OSPF/ACL/NAT/IPv6 commands) follow documented educational subsets (`?` / `help` lists supported commands in each mode).
+- **Documented CLI Subset**: Host commands and Cisco IOS-style syntax (`hostname`, `ip routing`, `interface vlan <id>`, `show cdp neighbors`, `write memory`, `show startup-config`, `reload`, VLAN/OSPF/ACL/NAT/IPv6 commands) follow documented educational subsets (`?` / `help` lists supported commands in each mode).
 - **Simulated HTTP Checks**: `curl` supports simulated `http://host[:port][/path]` requests (`HTTPS` is explicitly rejected inside the virtual stack).
-- **Interactive Preview Notice**: The interactive **KONEK Whiteboard** preview above runs purely in your browser with lightweight dummy topologies and mocked outputs—download the Android APK above to run the full discrete-event engine and all 27 labs on a device.
+- **Interactive Preview Notice**: The interactive **KONEK Whiteboard** preview above runs purely in your browser with lightweight dummy topologies and mocked outputs—download the Android APK above to run the full discrete-event engine and all 28 labs on a device.
 
 ---
 
@@ -37,7 +37,7 @@ Published from the public [IbemCabahug/konek](https://github.com/IbemCabahug/kon
 
 - **Automatic Latest Android APK**: The **Download Android APK** button above automatically resolves the newest installable APK from the latest GitHub Release (preferring `KONEK.apk` via `/releases/latest/download/KONEK.apk` when published, or the newest signed/debug installable `.apk` while skipping unsigned builds). Enable *"Install unknown apps"* if sideloading on Android.
 - **Release Assets**: Visit the [latest GitHub Release page](https://github.com/IbemCabahug/konek/releases/latest) for full release notes, checksums, unsigned release APKs (for custom keystore signing), and static web builds (`konek-v*-web.zip`).
-- **Highlighted Release (`v1.1.0 — Follow the Packet`)**: Added **Module 8, Lab L23 — Follow the Packet: One PC Offline?** (diagnose why `PC1` at `192.168.1.10` can ping `PC2` at `192.168.1.20` but not `SRV1` at `192.168.2.80` while `PC2` reaches both, with optional hints and 3-path automated grading), independent hop-start packet playback, and queue protection for manual probes.
+- **Highlighted Release (`v1.2.1 — Layer 3 Switch & UX Enhancements`)**: Added **Layer 3 Multilayer Switch (`l3switch`) & Lab L24** (`ip routing`, `Vlan<id>` SVIs, and IOS SVI CLI), saved Random Outage & Teacher Lab recovery (`exercise` snapshots), stale lab check warnings, unified 7-device **Add device** modal with mobile wrapping fixes, smart port-pair validation, inline Inspector `<details>` examples, and **Module 8, Lab L23 — Follow the Packet**.
 
 ---
 
@@ -49,7 +49,7 @@ graph TD
   Modes --> Engine[Deterministic Discrete-Event Engine]
   Engine --> CLI[Simulated Host & Cisco IOS-Style CLI]
   Engine --> Anim[Animated Envelopes & OSI / TCP-IP PDU Inspector]
-  Engine --> Grader[27 Guided Labs & Random Outage Fault Injector]
+  Engine --> Grader[28 Guided Labs & Random Outage Fault Injector]
   UI --> Builder[Teacher Lab Builder · konek-lab v1 JSON]
   UI --> Store[Offline IndexedDB + Capacitor Native Export]
 ```
@@ -58,13 +58,13 @@ graph TD
 - **Three Modes on One Engine**: **Sandbox**, **Learning**, and **Troubleshooting** share the same topology state, CLI, GUI inspector, and floating canvas controls (playback speed, pause/resume, `Ports` overlay, `Undo`/`Redo`, and non-drag accessible device list).
 - **Moving Envelope Visualization (`Send`)**: Color-coded packet envelopes travel hop-by-hop across solid Ethernet links and dotted Wi-Fi links while the stacked **OSI / TCP-IP PDU Inspector** reveals encapsulation headers at each layer.
 
-### 2. Structured 9-Module Curriculum (`27 Labs: B01–B04, L01–L23`)
+### 2. Structured 9-Module Curriculum (`28 Labs: B01–B04, L01–L24`)
 
 | Module | Scope | Labs |
 | :--- | :--- | :--- |
 | **Module 0 — Start Here** | First cable & ping, OSI/TCP-IP layers, `/26` IPv4 subnetting, IOS CLI mode hierarchy | `B01`–`B04` |
 | **Module 1 — Switching & IPv4** | Ethernet switching, ARP, IPv4 subnets, default gateways, static routing, L1/L2 faults | `L01`–`L05` |
-| **Module 2 — VLANs & STP** | 802.1Q access & trunk ports, Router-on-a-Stick, STP BPDU root election | `L06`, `L07`, `L09` |
+| **Module 2 — VLANs, STP & L3 SVIs** | 802.1Q access & trunk ports, Router-on-a-Stick, STP BPDU root election, Layer 3 Switch SVIs | `L06`, `L07`, `L09`, `L24` |
 | **Module 3 — Core Services** | Multi-hop `traceroute`, DHCP address leasing, DNS lookup, HTTP verification | `L08`, `L10`, `L11` |
 | **Module 4 — Wireless & Routing** | Wireless Access Point (`ApDevice`) + `wlan0` association, RIPv2, Single-Area OSPF Area 0 | `L12`–`L14` |
 | **Module 5 — Security, NAT & IPv6** | Stateful Firewall ACLs, Overload NAT/PAT masquerading, Dual-Stack IPv6 / NDP / ICMPv6 | `L15`–`L17` |
@@ -80,6 +80,6 @@ graph TD
 
 ## Verification, License & Attribution
 
-- **Automated Verification (`v1.1.0`)**: Verified by **74 Vitest unit & integration tests**, **29 golden simulation engine fixture checks** (`test:fixtures`), strict TypeScript typechecking (`tsc --noEmit`), and GitHub Actions Android CI builds.
+- **Automated Verification (`v1.2.1`)**: Verified by **85 Vitest unit & integration tests**, **29 golden simulation engine fixture checks** (`test:fixtures`), strict TypeScript typechecking (`tsc --noEmit`), Playwright portrait/landscape audits, and GitHub Actions Android CI builds.
 - **AI-Assisted Sole Engineering**: Built using AI coding tools while personally defining the mobile Minimal Whiteboard UX, curriculum progression, touch-first accessibility targets (`44–48px`, `prefers-reduced-motion`), and automated fixture verification gates.
 - **License & Attribution**: MIT-licensed. Simulation engine core adapted from [NetSim](https://github.com/michael-borck/netsim) (MIT License, Copyright (c) 2026 Michael Borck).

@@ -34,6 +34,20 @@ export interface LatestReleaseApk {
 const telemetryCache = new Map<string, RepoTelemetry | null>();
 const releaseApkCache = new Map<string, LatestReleaseApk | null>();
 
+async function readSnapshotReleaseTag(owner: string, repo: string): Promise<string> {
+  try {
+    const fs = await import('node:fs');
+    const path = await import('node:path');
+    const snapPath = path.resolve(process.cwd(), '.github/telemetry-snapshot.json');
+    if (!fs.existsSync(snapPath)) return '';
+    const raw = JSON.parse(fs.readFileSync(snapPath, 'utf8')) as Record<string, unknown>;
+    const val = raw[`${owner}/${repo}@release`];
+    return typeof val === 'string' ? val : '';
+  } catch {
+    return '';
+  }
+}
+
 /**
  * Extracts owner and repo from a GitHub repository URL.
  * Handles formats like:
@@ -244,6 +258,17 @@ export async function getLatestReleaseApk(
     }
 
     if (!releaseData || !Array.isArray(releaseData.assets)) {
+      if (preferredApkName) {
+        const snapshotTag = await readSnapshotReleaseTag(repoInfo.owner, repoInfo.repo);
+        const fallback: LatestReleaseApk = {
+          tagName: snapshotTag,
+          downloadUrl: `https://github.com/${repoInfo.owner}/${repoInfo.repo}/releases/latest/download/${preferredApkName}`,
+          releaseUrl: `https://github.com/${repoInfo.owner}/${repoInfo.repo}/releases/latest`,
+          assetName: preferredApkName,
+        };
+        releaseApkCache.set(cacheKey, fallback);
+        return fallback;
+      }
       releaseApkCache.set(cacheKey, null);
       return null;
     }
@@ -288,6 +313,17 @@ export async function getLatestReleaseApk(
     releaseApkCache.set(cacheKey, resolved);
     return resolved;
   } catch {
+    if (preferredApkName) {
+      const snapshotTag = await readSnapshotReleaseTag(repoInfo.owner, repoInfo.repo);
+      const fallback: LatestReleaseApk = {
+        tagName: snapshotTag,
+        downloadUrl: `https://github.com/${repoInfo.owner}/${repoInfo.repo}/releases/latest/download/${preferredApkName}`,
+        releaseUrl: `https://github.com/${repoInfo.owner}/${repoInfo.repo}/releases/latest`,
+        assetName: preferredApkName,
+      };
+      releaseApkCache.set(cacheKey, fallback);
+      return fallback;
+    }
     releaseApkCache.set(cacheKey, null);
     return null;
   }
