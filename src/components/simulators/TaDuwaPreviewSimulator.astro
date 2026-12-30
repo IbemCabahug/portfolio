@@ -197,6 +197,66 @@
     </div>
   </div>
 
+  <section class="mb-5 rounded-xl border border-lime-300/35 bg-[#211b26] p-4 sm:p-5 text-stone-100" data-live-example>
+    <p class="text-xs font-mono uppercase tracking-widest text-lime-300">Beta walkthrough / no device access</p>
+    <h4 class="mt-1 mb-3 text-xl font-bold text-amber-100">Review before you go live</h4>
+    <div class="grid sm:grid-cols-2 gap-4 items-start">
+      <div class="space-y-3 min-w-0">
+        <label class="block text-sm">Sample destination
+          <select class="mt-1 block rounded-lg bg-[#fff2d9] text-[#211b26] w-full p-3" data-live-platform>
+            <option>YouTube</option><option>TikTok LIVE</option><option>Twitch</option><option>Facebook Live</option><option>Restream</option>
+          </select>
+        </label>
+        <label class="flex gap-2 items-center text-sm"><input type="checkbox" data-live-mic /> Include microphone</label>
+        <p class="text-sm text-stone-300">On Android, sharing the whole screen can expose other apps and messages. Check the preview first.</p>
+        <label class="flex gap-2 items-start text-sm"><input class="mt-1" type="checkbox" data-live-confirm /> I checked this sample and understand the risk.</label>
+        <button type="button" data-live-start disabled class="rounded-lg px-4 py-3 font-bold bg-lime-300 text-[#211b26] disabled:opacity-50 cursor-pointer disabled:cursor-default">Simulate going live</button>
+      </div>
+      <div class="rounded-xl bg-[#fff2d9] p-3 text-[#211b26]">
+        <div class="relative overflow-hidden rounded-lg bg-[#322a4a] aspect-video">
+          <svg class="w-full h-full" viewBox="0 0 320 180" role="img" aria-label="Fictional game preview with two teams on a practice map">
+            <path d="M0 120L90 120 210 30H320M55 180L55 140 254 140 254 0" stroke="#58507b" stroke-width="24" fill="none" />
+            <path d="M0 0L320 180" stroke="#72c9b4" opacity=".3" stroke-width="23" />
+            <g fill="#d7fa62"><circle cx="70" cy="112" r="11"/><circle cx="120" cy="95" r="7"/><circle cx="98" cy="132" r="6"/></g>
+            <g fill="#ff979a"><circle cx="219" cy="46" r="11"/><circle cx="176" cy="70" r="7"/><circle cx="241" cy="64" r="6"/></g>
+          </svg>
+          <span class="absolute top-2 left-2 rounded bg-[#211b26] text-white font-mono text-xs px-2 py-1" data-live-state>Local preview</span>
+        </div>
+        <p class="mt-2 text-sm font-bold" data-live-output aria-live="polite">YouTube / Game sound / Mic off</p>
+        <p class="mt-1 text-xs">This demo uses a drawing. No keys, audio or video are collected.</p>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    function setupLiveExample() {
+      document.querySelectorAll<HTMLElement>('[data-live-example]').forEach((card) => {
+        if (card.dataset.ready) return;
+        card.dataset.ready = 'true';
+        const platform = card.querySelector<HTMLSelectElement>('[data-live-platform]')!;
+        const mic = card.querySelector<HTMLInputElement>('[data-live-mic]')!;
+        const consent = card.querySelector<HTMLInputElement>('[data-live-confirm]')!;
+        const start = card.querySelector<HTMLButtonElement>('[data-live-start]')!;
+        const state = card.querySelector<HTMLElement>('[data-live-state]')!;
+        const output = card.querySelector<HTMLElement>('[data-live-output]')!;
+        let active = false;
+        function draw() {
+          platform.disabled = consent.disabled = active;
+          start.disabled = !consent.checked;
+          start.textContent = active ? 'Stop demo' : 'Simulate going live';
+          state.textContent = active ? 'Simulated live' : 'Local preview';
+          output.textContent = platform.value + ' / Game sound / Mic ' + (mic.checked ? 'on' : 'off');
+        }
+        platform.onchange = () => { consent.checked = false; draw(); };
+        mic.onchange = consent.onchange = draw;
+        start.onclick = () => { active = !active; if (!active) consent.checked = false; draw(); };
+        draw();
+      });
+    }
+    setupLiveExample();
+    document.addEventListener('astro:page-load', setupLiveExample);
+  </script>
+
   {/* Static Browser Simulation Clarification Notice */}
   <div
     data-taduwa-simulation-notice
@@ -210,9 +270,9 @@
       </svg>
     </div>
     <div class="min-w-0 space-y-1">
-      <strong class="block text-amber-200 text-sm font-semibold">Browser simulation — dummy data only</strong>
+      <strong class="block text-amber-200 text-sm font-semibold">Earlier Play Hub concept / sample data</strong>
       <p class="leading-relaxed text-xs sm:text-sm text-stone-300">
-        All memory readings, thermal states, TCP latency values, recording timers, and Shizuku outputs shown inside this simulator are 100% dummy placeholder data. It runs strictly in your browser with zero Shizuku execution, screen capture, or Android settings access — download the Android APK above to test the real app on a device.
+        This older mockup includes retired network and device checks. It uses sample values and cannot change settings, record audio or share your screen.
       </p>
     </div>
   </div>
